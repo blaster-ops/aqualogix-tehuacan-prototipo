@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Maquetas y Flujos UI/UX — AquaLogix Tehuacán (Equipo 09)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding: 28px 32px; min-width: 1480px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .header-titles { display: flex; flex-direction: column; gap: 6px; }
+    h1 { font-size: 20px; line-height: 26px; color: #38bdf8; white-space: nowrap; }
+    .subtitle { font-size: 13px; line-height: 18px; color: #94a3b8; white-space: nowrap; }
+    .badge {
+      background: #1e3a8a;
+      color: #93c5fd;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: bold;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .tab-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12.5px;
+      line-height: 16px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn.active, .tab-btn:hover { background: #2563eb; color: #fff; border-color: #60a5fa; }
+    .canvas-area {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 28px;
+      min-height: 900px;
+    }
+    .screen-view { display: none; width: 100%; }
+    .screen-view.active { display: flex; justify-content: center; }
+    .row-all { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+    .section-divider {
+      width: 100%;
+      margin: 28px 0 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #334155;
+      color: #34d399;
+      font-size: 16px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-titles">
+      <h1>AquaLogix Tehuacán — Sistema de Maquetas y Flujos UI/UX (HCD ISO 9241-210)</h1>
+      <div class="subtitle">Equipo 09: José Miguel Tapia Adán &amp; Denny Gael Fitta Trujillo • Análisis y Diseño de Software (4.º C)</div>
+    </div>
+    <div class="badge">7 Pantallas Vectoriales SVG • RNF-01 &amp; RN-01</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('all', this)">Vista General Completa</button>
+    <button class="tab-btn" onclick="showTab('s1', this)">1. Hoja de Carga</button>
+    <button class="tab-btn" onclick="showTab('s2', this)">2. Ruta Offline Coapan</button>
+    <button class="tab-btn" onclick="showTab('s3', this)">3. Inspección Envase $90</button>
+    <button class="tab-btn" onclick="showTab('s4', this)">4. Cobro Multimodal</button>
+    <button class="tab-btn" onclick="showTab('s5', this)">5. Pre-Liquidación</button>
+    <button class="tab-btn" onclick="showTab('s6', this)">6. Web Recepción Pedidos</button>
+    <button class="tab-btn" onclick="showTab('s7', this)">7. Web Corte de Caja</button>
+  </div>
+
+  <div class="canvas-area">
+    <div id="all" class="screen-view active">
+      <div class="row-all">
+        <div><svg width="390" height="844" viewBox="0 0 390 844" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Frame_01_Movil_Hoja_Carga">
+    <rect width="390" height="844" rx="24" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+    <!-- Status Bar -->
+    <rect width="390" height="44" rx="24" fill="#0F172A"/>
+    <rect y="20" width="390" height="24" fill="#0F172A"/>
+    <text x="24" y="27" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">07:30 AM</text>
+    <rect x="280" y="12" width="90" height="22" rx="11" fill="#16A34A"/>
+    <text x="325" y="27" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">ONLINE 4G</text>
+
+    <!-- App Header -->
+    <rect y="44" width="390" height="72" fill="#1E3A8A"/>
+    <text x="20" y="72" fill="#93C5FD" font-family="Roboto, sans-serif" font-size="11" font-weight="bold">AQUALOGIX MÓVIL • RF-07 / P-01</text>
+    <text x="20" y="98" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="18" font-weight="bold">1. Hoja de Carga Matutina</text>
+
+    <!-- Driver & Truck Card -->
+    <g id="Card_Unidad">
+      <rect x="16" y="132" width="358" height="92" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="28" y="148" width="54" height="54" rx="12" fill="#DBEAFE"/>
+      <text x="55" y="181" fill="#1E40AF" font-family="Roboto, sans-serif" font-size="17" font-weight="bold" text-anchor="middle">C-01</text>
+      <text x="94" y="162" fill="#0F172A" font-family="Roboto, sans-serif" font-size="14.5" font-weight="bold">Camioneta 01 (Nissan NP300)</text>
+      <text x="94" y="183" fill="#475569" font-family="Roboto, sans-serif" font-size="12">Chofer: Juan Pérez (ID: P-CHO-01)</text>
+      <text x="94" y="203" fill="#0F766E" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">Ruta: Centro + Sta. María Coapan</text>
+    </g>
+
+    <!-- Inventory Checklist -->
+    <text x="20" y="248" fill="#1E293B" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">Inventario Físico Cargado en Bodega</text>
+
+    <g id="Item_Garrafones">
+      <rect x="16" y="260" width="358" height="82" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+      <text x="28" y="292" fill="#1E3A8A" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">Garrafones 19L Llenos</text>
+      <text x="28" y="314" fill="#475569" font-family="Roboto, sans-serif" font-size="11.5">Sellados y verificados en bodega</text>
+      <rect x="292" y="275" width="68" height="52" rx="10" fill="#1E3A8A"/>
+      <text x="326" y="308" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">45</text>
+    </g>
+
+    <g id="Item_Envases_Nuevos">
+      <rect x="16" y="354" width="358" height="76" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="28" y="384" fill="#0F172A" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">Envases Nuevos ($90 RN-01)</text>
+      <text x="28" y="405" fill="#64748B" font-family="Roboto, sans-serif" font-size="11.5">Stock para reposición de rotos</text>
+      <rect x="292" y="366" width="68" height="52" rx="10" fill="#F1F5F9"/>
+      <text x="326" y="399" fill="#0F172A" font-family="Roboto, sans-serif" font-size="19" font-weight="bold" text-anchor="middle">05</text>
+    </g>
+
+    <g id="Item_Hielo_Cambio">
+      <rect x="16" y="442" width="172" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="28" y="470" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">Bolsas Hielo 5kg</text>
+      <text x="28" y="498" fill="#0284C7" font-family="Roboto, sans-serif" font-size="18" font-weight="bold">12 pzas</text>
+
+      <rect x="202" y="442" width="172" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="214" y="470" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">Fondo Morralla</text>
+      <text x="214" y="498" fill="#15803D" font-family="Roboto, sans-serif" font-size="18" font-weight="bold">$500.00</text>
+    </g>
+
+    <!-- Offline Cache Notice -->
+    <rect x="16" y="530" width="358" height="66" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="28" y="556" fill="#166534" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">✓ Base SQLite Sincronizada (24 Pedidos)</text>
+    <text x="28" y="576" fill="#15803D" font-family="Roboto, sans-serif" font-size="11.5">Lista para operar sin red en Sta. María Coapan</text>
+
+    <!-- PIN / Biometric Confirmation (RNF-01 >= 48dp) -->
+    <text x="20" y="624" fill="#1E293B" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">PIN de Conformidad del Chofer (RN-05):</text>
+    <g id="PIN_Boxes">
+      <rect x="16" y="636" width="78" height="54" rx="10" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+      <text x="55" y="670" fill="#0F172A" font-family="Roboto, sans-serif" font-size="22" font-weight="bold" text-anchor="middle">•</text>
+      <rect x="108" y="636" width="78" height="54" rx="10" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+      <text x="147" y="670" fill="#0F172A" font-family="Roboto, sans-serif" font-size="22" font-weight="bold" text-anchor="middle">•</text>
+      <rect x="200" y="636" width="78" height="54" rx="10" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+      <text x="239" y="670" fill="#0F172A" font-family="Roboto, sans-serif" font-size="22" font-weight="bold" text-anchor="middle">•</text>
+      <rect x="292" y="636" width="82" height="54" rx="10" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+      <text x="333" y="670" fill="#0F172A" font-family="Roboto, sans-serif" font-size="22" font-weight="bold" text-anchor="middle">8</text>
+    </g>
+
+    <!-- Giant Action Button (64dp height for wet hands/gloves) -->
+    <g id="Btn_Firmar_Salida">
+      <rect x="16" y="712" width="358" height="66" rx="14" fill="#16A34A"/>
+      <text x="195" y="751" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">FIRMAR CARGA E INICIAR RUTA →</text>
+    </g>
+
+    <!-- Bottom Spec Tag -->
+    <text x="195" y="812" fill="#64748B" font-family="Roboto, sans-serif" font-size="10.5" text-anchor="middle">RNF-01: Botones &gt;= 48dp • Alto Contraste • RN-04/RN-05</text>
+  </g>
+</svg></div>
+        <div><svg width="390" height="844" viewBox="0 0 390 844" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Frame_02_Movil_Ruta_Offline">
+    <rect width="390" height="844" rx="24" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+    <!-- Status Bar Offline Alert -->
+    <rect width="390" height="44" rx="24" fill="#7C2D12"/>
+    <rect y="20" width="390" height="24" fill="#7C2D12"/>
+    <text x="20" y="27" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">11:15 AM • Coapan</text>
+    <rect x="242" y="11" width="132" height="22" rx="11" fill="#F59E0B"/>
+    <text x="308" y="26" fill="#0F172A" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">⚡ SIN RED • SQLITE</text>
+
+    <!-- Offline Persistence Banner (T-05 / RF-10 / RNF-02) -->
+    <rect y="44" width="390" height="62" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="18" y="67" fill="#92400E" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold">MODO OFFLINE ACTIVO (IndexedDB + Outbox SQLite • RNF-02)</text>
+    <text x="18" y="87" fill="#78350F" font-family="Roboto, sans-serif" font-size="10.5">✓ Eventos en PENDIENTE_ACK (sobrevive F5/reinicio • UUID idempotente).</text>
+
+    <!-- Route Progress Header -->
+    <rect y="106" width="390" height="66" fill="#1E3A8A"/>
+    <text x="20" y="133" fill="#93C5FD" font-family="Roboto, sans-serif" font-size="11" font-weight="bold">PARADAS ZONIFICADAS • CAMIONETA 01</text>
+    <text x="20" y="156" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="16.5" font-weight="bold">2. Hoja de Ruta (14 de 24 listas)</text>
+
+    <!-- Stop Card 1: Completed & Queued in SQLite -->
+    <g id="Card_Parada_14">
+      <rect x="16" y="186" width="358" height="106" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+      <rect x="28" y="200" width="146" height="24" rx="6" fill="#DCFCE7"/>
+      <text x="101" y="216" fill="#166534" font-family="Roboto, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">✓ GUARDADO EN SQLITE</text>
+      <text x="356" y="216" fill="#64748B" font-family="Roboto, sans-serif" font-size="10.5" text-anchor="end">UUID: 8f9a-21c</text>
+      <text x="28" y="244" fill="#0F172A" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">#14 • Abarrotes "La Guadalupana"</text>
+      <text x="28" y="264" fill="#475569" font-family="Roboto, sans-serif" font-size="11.5">Calle Hidalgo #42 • 4 Garrafones • Pagado $80</text>
+      <text x="28" y="281" fill="#15803D" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold">Canjeados: 4 de 4 (Pendiente subir al volver red)</text>
+    </g>
+
+    <!-- Stop Card 2: CURRENT ACTIVE STOP -->
+    <g id="Card_Parada_15_Activa">
+      <rect x="16" y="306" width="358" height="236" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+      <rect x="28" y="320" width="146" height="26" rx="6" fill="#DBEAFE"/>
+      <text x="101" y="337" fill="#1E40AF" font-family="Roboto, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">● PARADA ACTUAL #15</text>
+      <rect x="246" y="320" width="114" height="26" rx="6" fill="#FEF3C7"/>
+      <text x="303" y="337" fill="#B45309" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">Deuda: 1 Envase</text>
+
+      <text x="28" y="370" fill="#0F172A" font-family="Roboto, sans-serif" font-size="15.5" font-weight="bold">Restaurante "El Sabor de Tehuacán"</text>
+      <text x="28" y="392" fill="#334155" font-family="Roboto, sans-serif" font-size="12">Av. Reforma Sur #312 • Cliente Comercial (RN-03)</text>
+
+      <rect x="28" y="406" width="334" height="52" rx="8" fill="#F1F5F9"/>
+      <text x="40" y="428" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">Pedido Solicitado: 3 Garrafones 19L</text>
+      <text x="40" y="446" fill="#0F766E" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold">Crédito Autorizado (Plazo 7 días) o Contado</text>
+
+      <!-- Giant Touch Buttons >= 56dp -->
+      <rect x="28" y="470" width="222" height="56" rx="12" fill="#2563EB"/>
+      <text x="139" y="503" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">INSPECCIONAR ENVASE →</text>
+
+      <rect x="258" y="470" width="102" height="56" rx="12" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5"/>
+      <text x="309" y="503" fill="#B91C1C" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">AUSENTE</text>
+    </g>
+
+    <!-- Stop Card 3: Next Stop -->
+    <g id="Card_Parada_16">
+      <rect x="16" y="556" width="358" height="102" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="28" y="582" fill="#64748B" font-family="Roboto, sans-serif" font-size="11" font-weight="bold">SIGUIENTE PARADA #16 (A 350 metros)</text>
+      <text x="28" y="606" fill="#0F172A" font-family="Roboto, sans-serif" font-size="14.5" font-weight="bold">Familia Martínez (Domicilio Particular)</text>
+      <text x="28" y="626" fill="#475569" font-family="Roboto, sans-serif" font-size="12">Privada 5 de Mayo #18 • 2 Garrafones (RN-02)</text>
+      <text x="28" y="644" fill="#0F766E" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold">Saldo de envases: 0 adeudos</text>
+    </g>
+
+    <!-- Quick Truck Stock Bar -->
+    <rect x="16" y="672" width="358" height="64" rx="12" fill="#0F172A"/>
+    <text x="32" y="698" fill="#94A3B8" font-family="Roboto, sans-serif" font-size="11">EN CAMIONETA AHORA:</text>
+    <text x="32" y="720" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="14.5" font-weight="bold">18 Llenos  |  27 Vacíos  |  $1,140 Caja</text>
+
+    <!-- Bottom Navigation -->
+    <rect y="756" width="390" height="88" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="16" y="768" width="112" height="54" rx="10" fill="#EFF6FF"/>
+    <text x="72" y="800" fill="#1D4ED8" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">1. RUTA</text>
+    <rect x="139" y="768" width="112" height="54" rx="10" fill="#F8FAFC"/>
+    <text x="195" y="800" fill="#475569" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">2. ENVASES</text>
+    <rect x="262" y="768" width="112" height="54" rx="10" fill="#F8FAFC"/>
+    <text x="318" y="800" fill="#475569" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">3. CUADRE</text>
+  </g>
+</svg></div>
+        <div><svg width="390" height="844" viewBox="0 0 390 844" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Frame_03_Movil_Inspeccion_RN01">
+    <rect width="390" height="844" rx="24" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+    <!-- Status Bar -->
+    <rect width="390" height="44" rx="24" fill="#7C2D12"/>
+    <rect y="20" width="390" height="24" fill="#7C2D12"/>
+    <text x="20" y="27" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">11:17 AM • Parada #15</text>
+    <rect x="242" y="11" width="132" height="22" rx="11" fill="#F59E0B"/>
+    <text x="308" y="26" fill="#0F172A" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">⚡ SIN RED • SQLITE</text>
+
+    <!-- Header -->
+    <rect y="44" width="390" height="74" fill="#1E3A8A"/>
+    <text x="20" y="70" fill="#93C5FD" font-family="Roboto, sans-serif" font-size="11" font-weight="bold">PASO 1 DE 2 • REGLA RN-01 (CU-07 / T-02)</text>
+    <text x="20" y="96" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="17" font-weight="bold">3. Inspección Física de Envase 19L</text>
+
+    <!-- Order Context Banner -->
+    <rect x="16" y="130" width="358" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="28" y="155" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13.5" font-weight="bold">Cliente: Restaurante "El Sabor de Tehuacán"</text>
+    <text x="28" y="176" fill="#475569" font-family="Roboto, sans-serif" font-size="11.5">Solicita: 3 Garrafones • Revisa boca, olor y fisuras</text>
+
+    <!-- Instruction Title -->
+    <text x="20" y="216" fill="#1E293B" font-family="Roboto, sans-serif" font-size="13.5" font-weight="bold">Selecciona el estado de los envases recibidos:</text>
+
+    <!-- OPTION 1: ENVASE CONFORME (CANJE 1 A 1) -->
+    <g id="Btn_Opcion1_Conforme">
+      <rect x="16" y="230" width="358" height="126" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/>
+      <rect x="28" y="246" width="44" height="44" rx="22" fill="#16A34A"/>
+      <text x="50" y="275" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="19" font-weight="bold" text-anchor="middle">✓</text>
+      <text x="84" y="262" fill="#14532D" font-family="Roboto, sans-serif" font-size="14.5" font-weight="bold">1. Envases Aptos (Canje 1 a 1)</text>
+      <text x="84" y="282" fill="#166534" font-family="Roboto, sans-serif" font-size="11.5">Plástico rígido, limpio y sin fisuras.</text>
+      <rect x="84" y="298" width="268" height="40" rx="8" fill="#DCFCE7"/>
+      <text x="218" y="323" fill="#15803D" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">Cargo por envase: $0.00 MXN</text>
+    </g>
+
+    <!-- OPTION 2: ENVASE NO CONFORME / ROTO / SIN ENVASE (+$90 MXN) -->
+    <g id="Btn_Opcion2_Cobro90">
+      <rect x="16" y="370" width="358" height="162" rx="14" fill="#FFFBEB" stroke="#D97706" stroke-width="3"/>
+      <rect x="28" y="386" width="44" height="44" rx="22" fill="#D97706"/>
+      <text x="50" y="415" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="19" font-weight="bold" text-anchor="middle">!</text>
+      <text x="84" y="402" fill="#78350F" font-family="Roboto, sans-serif" font-size="14.5" font-weight="bold">2. Fisurado / Dañado / Sin Envase</text>
+      <text x="84" y="422" fill="#92400E" font-family="Roboto, sans-serif" font-size="11.5">Entrega 2 aptos y 1 con fisura en base.</text>
+
+      <!-- Counter for broken bottles -->
+      <rect x="28" y="440" width="334" height="42" rx="8" fill="#FEF3C7"/>
+      <text x="40" y="466" fill="#78350F" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">Envases a cobrar ($90):</text>
+      <rect x="242" y="446" width="32" height="30" rx="6" fill="#FFFFFF" stroke="#D97706"/>
+      <text x="258" y="467" fill="#78350F" font-family="Roboto, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">-</text>
+      <text x="292" y="467" fill="#0F172A" font-family="Roboto, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">1</text>
+      <rect x="312" y="446" width="32" height="30" rx="6" fill="#FFFFFF" stroke="#D97706"/>
+      <text x="328" y="467" fill="#78350F" font-family="Roboto, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">+</text>
+
+      <rect x="28" y="490" width="334" height="28" rx="6" fill="#D97706"/>
+      <text x="195" y="509" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle">CARGO AUTOMÁTICO: +$90.00 MXN (RN-01)</text>
+    </g>
+
+    <!-- OPTION 3: CLIENTE RECHAZA PAGAR $90 (CANCELAR ENTREGA) -->
+    <g id="Btn_Opcion3_Cancelar">
+      <rect x="16" y="546" width="358" height="122" rx="14" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+      <rect x="28" y="562" width="44" height="44" rx="22" fill="#DC2626"/>
+      <text x="50" y="590" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="17" font-weight="bold" text-anchor="middle">✕</text>
+      <text x="84" y="578" fill="#7F1D1D" font-family="Roboto, sans-serif" font-size="14.5" font-weight="bold">3. Cliente Rechaza Pagar $90</text>
+      <text x="84" y="598" fill="#991B1B" font-family="Roboto, sans-serif" font-size="11.5">Prohibido fiar envases (RN-01 / RN-05).</text>
+      <rect x="84" y="614" width="268" height="38" rx="8" fill="#FEE2E2"/>
+      <text x="218" y="638" fill="#B91C1C" font-family="Roboto, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Cancelar garrafón / Retirar a unidad</text>
+    </g>
+
+    <!-- Primary Continue Button (64dp) -->
+    <rect x="16" y="692" width="358" height="68" rx="14" fill="#1E3A8A"/>
+    <text x="195" y="724" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">CONTINUAR AL COBRO ($150.00 MXN) →</text>
+    <text x="195" y="746" fill="#93C5FD" font-family="Roboto, sans-serif" font-size="11.5" text-anchor="middle">3 Agua ($60) + 1 Envase Nuevo RN-01 ($90)</text>
+
+    <text x="195" y="808" fill="#64748B" font-family="Roboto, sans-serif" font-size="10.5" text-anchor="middle">Diseño HCD P2-A2: Evita fricción mostrando política RN-01</text>
+  </g>
+</svg></div>
+        <div><svg width="390" height="844" viewBox="0 0 390 844" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Frame_04_Movil_Cobro_Multimodal">
+    <rect width="390" height="844" rx="24" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+    <!-- Status Bar -->
+    <rect width="390" height="44" rx="24" fill="#7C2D12"/>
+    <rect y="20" width="390" height="24" fill="#7C2D12"/>
+    <text x="20" y="27" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">11:18 AM • Parada #15</text>
+    <rect x="242" y="11" width="132" height="22" rx="11" fill="#F59E0B"/>
+    <text x="308" y="26" fill="#0F172A" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">⚡ SIN RED • SQLITE</text>
+
+    <!-- Header -->
+    <rect y="44" width="390" height="74" fill="#1E3A8A"/>
+    <text x="20" y="70" fill="#93C5FD" font-family="Roboto, sans-serif" font-size="11" font-weight="bold">PASO 2 DE 2 • COBRO MULTIMODAL (CU-08 / T-04)</text>
+    <text x="20" y="96" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="17" font-weight="bold">4. Liquidación de Entrega en Sitio</text>
+
+    <!-- Summary Receipt Card -->
+    <rect x="16" y="130" width="358" height="122" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="28" y="156" fill="#475569" font-family="Roboto, sans-serif" font-size="12">3 × Garrafón Agua Purificada 19L ($20)</text>
+    <text x="356" y="156" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">$60.00</text>
+    <text x="28" y="180" fill="#B45309" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">1 × Reposición Envase 19L (RN-01)</text>
+    <text x="356" y="180" fill="#B45309" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">+$90.00</text>
+    <line x1="28" y1="194" x2="356" y2="194" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="28" y="226" fill="#0F172A" font-family="Roboto, sans-serif" font-size="16" font-weight="bold">TOTAL A COBRAR:</text>
+    <text x="356" y="230" fill="#16A34A" font-family="Roboto, sans-serif" font-size="22" font-weight="bold" text-anchor="end">$150.00</text>
+
+    <!-- Payment Modality Selector -->
+    <text x="20" y="274" fill="#1E293B" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">Pago Mixto Validado (Envase $90 Contado • RN-01/D-05):</text>
+
+    <!-- Cash Input -->
+    <g id="Card_Pago_Efectivo">
+      <rect x="16" y="286" width="358" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="28" y="316" fill="#0F172A" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">💵 Efectivo Aplicado (Contado)</text>
+      <text x="28" y="338" fill="#64748B" font-family="Roboto, sans-serif" font-size="11">Calcula cambio en sitio en centavos MXN</text>
+      <rect x="250" y="298" width="108" height="50" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+      <text x="304" y="329" fill="#0F172A" font-family="Roboto, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">$0.00</text>
+    </g>
+
+    <!-- Transfer Input -->
+    <g id="Card_Pago_Transferencia">
+      <rect x="16" y="372" width="358" height="74" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+      <text x="28" y="400" fill="#1E3A8A" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">📱 SPEI Contado • Folio: 8492</text>
+      <text x="28" y="422" fill="#B45309" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold">Estado: PENDIENTE_VALIDACION (Bloquea cierre)</text>
+      <rect x="250" y="384" width="108" height="50" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+      <text x="304" y="415" fill="#0F172A" font-family="Roboto, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">$90.00</text>
+    </g>
+
+    <!-- Commercial Credit Option (RN-03) -->
+    <g id="Card_Pago_Credito">
+      <rect x="16" y="458" width="358" height="68" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+      <text x="28" y="486" fill="#14532D" font-family="Roboto, sans-serif" font-size="13.5" font-weight="bold">📝 Crédito Comercial (Plazo 7 días)</text>
+      <text x="28" y="506" fill="#15803D" font-family="Roboto, sans-serif" font-size="10.5">Solo agua ($60) • $90 envase cubierto contado</text>
+      <rect x="250" y="468" width="108" height="48" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+      <text x="304" y="498" fill="#15803D" font-family="Roboto, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">$60.00</text>
+    </g>
+
+    <!-- Customer Digital Signature Box -->
+    <text x="20" y="550" fill="#1E293B" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">Firma o Confirmación en Pantalla (Nota Digital):</text>
+    <rect x="16" y="560" width="358" height="90" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <path d="M 80 615 Q 130 572 165 612 T 250 592 T 310 608" stroke="#1E3A8A" stroke-width="3" fill="none"/>
+    <text x="344" y="640" fill="#64748B" font-family="Roboto, sans-serif" font-size="10.5" text-anchor="end">Limpiar firma</text>
+
+    <!-- Giant Submit Button (68dp) -->
+    <rect x="16" y="668" width="358" height="72" rx="14" fill="#16A34A"/>
+    <text x="195" y="700" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">✓ GUARDAR ENTREGA EN SQLITE</text>
+    <text x="195" y="722" fill="#DCFCE7" font-family="Roboto, sans-serif" font-size="11" text-anchor="middle">Vibración háptica + Encolado automático UUID</text>
+
+    <!-- Back Button -->
+    <rect x="16" y="752" width="358" height="52" rx="12" fill="#E2E8F0"/>
+    <text x="195" y="783" fill="#334155" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">← Volver a Inspección de Envase</text>
+  </g>
+</svg></div>
+        <div><svg width="390" height="844" viewBox="0 0 390 844" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Frame_05_Movil_PreLiquidacion">
+    <rect width="390" height="844" rx="24" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+    <!-- Status Bar -->
+    <rect width="390" height="44" rx="24" fill="#0F172A"/>
+    <rect y="20" width="390" height="24" fill="#0F172A"/>
+    <text x="20" y="27" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">04:45 PM • En Planta</text>
+    <rect x="248" y="11" width="126" height="22" rx="11" fill="#16A34A"/>
+    <text x="311" y="26" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">✓ SINCRONIZADO</text>
+
+    <!-- Header -->
+    <rect y="44" width="390" height="74" fill="#1E3A8A"/>
+    <text x="20" y="70" fill="#93C5FD" font-family="Roboto, sans-serif" font-size="11" font-weight="bold">REGLA RN-04 • BALANCE CERO (RF-11 / US-10)</text>
+    <text x="20" y="96" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="17" font-weight="bold">5. Pre-Liquidación de Ruta C-01</text>
+
+    <!-- Zero Balance Formula Status -->
+    <rect x="16" y="130" width="358" height="78" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+    <text x="195" y="156" fill="#166534" font-family="Roboto, sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle">✓ 3 BALANCES HOMOGÉNEOS (ERS v2.0 • D-02)</text>
+    <text x="195" y="178" fill="#15803D" font-family="Roboto, sans-serif" font-size="11.5" text-anchor="middle">Producto (45u) • Custodia (45u) • Dinero MXN</text>
+    <text x="195" y="196" fill="#15803D" font-family="Roboto, sans-serif" font-size="10.5" text-anchor="middle">0 eventos PENDIENTE_ACK • SPEI validados</text>
+
+    <!-- Physical Bottle Reconciliation -->
+    <text x="20" y="232" fill="#1E293B" font-family="Roboto, sans-serif" font-size="13.5" font-weight="bold">1. Arqueo Físico de Envases p/ Descarga:</text>
+    <rect x="16" y="242" width="358" height="156" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="28" y="270" fill="#334155" font-family="Roboto, sans-serif" font-size="12">• Garrafones Llenos al Iniciar Turno:</text>
+    <text x="356" y="270" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">45 pzas</text>
+    <text x="28" y="298" fill="#334155" font-family="Roboto, sans-serif" font-size="12">• Vacíos Recuperados (Canje 1 a 1):</text>
+    <text x="356" y="298" fill="#1E40AF" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">36 pzas</text>
+    <text x="28" y="326" fill="#B45309" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">• Envases Nuevos Cobrados ($90 RN-01):</text>
+    <text x="356" y="326" fill="#B45309" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">2 pzas</text>
+    <text x="28" y="354" fill="#15803D" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">• Llenos Sobrantes (No vendidos):</text>
+    <text x="356" y="354" fill="#15803D" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">7 pzas</text>
+    <line x1="28" y1="368" x2="356" y2="368" stroke="#CBD5E1"/>
+    <text x="28" y="388" fill="#0F172A" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">Total Justificado ante Bodega:</text>
+    <text x="356" y="388" fill="#16A34A" font-family="Roboto, sans-serif" font-size="14" font-weight="bold" text-anchor="end">45 / 45 pzas</text>
+
+    <!-- Cash & Financial Reconciliation -->
+    <text x="20" y="426" fill="#1E293B" font-family="Roboto, sans-serif" font-size="13.5" font-weight="bold">2. Arqueo de Dinero y Comprobantes:</text>
+    <rect x="16" y="436" width="358" height="196" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="28" y="464" fill="#475569" font-family="Roboto, sans-serif" font-size="12">Venta Agua (38 garrafones × $20):</text>
+    <text x="356" y="464" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">$760.00</text>
+    <text x="28" y="488" fill="#475569" font-family="Roboto, sans-serif" font-size="12">Reposición 2 Envases RN-01 (2 × $90):</text>
+    <text x="356" y="488" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">$180.00</text>
+    <text x="28" y="512" fill="#475569" font-family="Roboto, sans-serif" font-size="12">Venta Bolsas de Hielo (8 × $25):</text>
+    <text x="356" y="512" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">$200.00</text>
+    <text x="28" y="536" fill="#2563EB" font-family="Roboto, sans-serif" font-size="12">(-) Pagos por Transferencia SPEI:</text>
+    <text x="356" y="536" fill="#2563EB" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">-$120.00</text>
+    <text x="28" y="560" fill="#7C3AED" font-family="Roboto, sans-serif" font-size="12">(-) Notas Crédito Autorizado (RN-03):</text>
+    <text x="356" y="560" fill="#7C3AED" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">-$100.00</text>
+    <line x1="28" y1="574" x2="356" y2="574" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="28" y="600" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13.5" font-weight="bold">EFECTIVO NETO VENTAS:</text>
+    <text x="356" y="600" fill="#16A34A" font-family="Roboto, sans-serif" font-size="16" font-weight="bold" text-anchor="end">$920.00</text>
+    <text x="28" y="620" fill="#64748B" font-family="Roboto, sans-serif" font-size="11">(+) Fondo inicial ($500) = Entregar $1,420.00</text>
+
+    <!-- Action Button -->
+    <rect x="16" y="656" width="358" height="72" rx="14" fill="#1E3A8A"/>
+    <text x="195" y="688" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">GENERAR QR DE ENTREGA A CAJA →</text>
+    <text x="195" y="710" fill="#93C5FD" font-family="Roboto, sans-serif" font-size="11" text-anchor="middle">Listo para firma con Administrador (CU-11)</text>
+  </g>
+</svg></div>
+        <div class="section-divider">CONSOLAS WEB DE PLANTA (RECEPCIÓN MULTICANAL Y LIQUIDACIÓN 3 BALANCES RN-04)</div>
+        <div><svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Frame_06_Web_Recepcion_Pedidos">
+    <rect width="1440" height="900" fill="#F1F5F9"/>
+    <!-- Left Sidebar -->
+    <rect width="250" height="900" fill="#0F172A"/>
+    <text x="24" y="42" fill="#38BDF8" font-family="Roboto, sans-serif" font-size="19" font-weight="bold">AquaLogix Web</text>
+    <text x="24" y="62" fill="#94A3B8" font-family="Roboto, sans-serif" font-size="11.5">Manantiales de Tehuacán</text>
+
+    <rect x="16" y="96" width="218" height="48" rx="8" fill="#1E3A8A"/>
+    <text x="32" y="125" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">1. Captura de Pedidos</text>
+    <rect x="16" y="154" width="218" height="48" rx="8" fill="#0F172A"/>
+    <text x="32" y="183" fill="#CBD5E1" font-family="Roboto, sans-serif" font-size="13">2. Zonificación de Rutas</text>
+    <rect x="16" y="212" width="218" height="48" rx="8" fill="#0F172A"/>
+    <text x="32" y="241" fill="#CBD5E1" font-family="Roboto, sans-serif" font-size="13">3. Cuentas de Envases</text>
+    <rect x="16" y="270" width="218" height="48" rx="8" fill="#0F172A"/>
+    <text x="32" y="299" fill="#CBD5E1" font-family="Roboto, sans-serif" font-size="13">4. Liquidación y Corte</text>
+
+    <!-- Top Bar -->
+    <rect x="250" width="1190" height="68" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="280" y="42" fill="#0F172A" font-family="Roboto, sans-serif" font-size="18" font-weight="bold">Consola de Recepción Multicanal (WhatsApp / Teléfono • RF-04 / T-07)</text>
+    <rect x="1130" y="16" width="280" height="36" rx="18" fill="#DCFCE7"/>
+    <text x="1270" y="39" fill="#166534" font-family="Roboto, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Stock Bodega: 210 Garrafones Llenos</text>
+
+    <!-- Fast Capture Form (Left Column) -->
+    <g id="Panel_Formulario_Rapido">
+      <rect x="280" y="92" width="660" height="780" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="310" y="130" fill="#1E3A8A" font-family="Roboto, sans-serif" font-size="16.5" font-weight="bold">Registro Rápido por Teclado (&lt; 15 segundos • CP-14)</text>
+
+      <!-- Search Customer -->
+      <text x="310" y="164" fill="#334155" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">1. Buscar Cliente por Teléfono o Nombre (Atajo: F2):</text>
+      <rect x="310" y="174" width="600" height="48" rx="8" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+      <text x="326" y="203" fill="#0F172A" font-family="Roboto, sans-serif" font-size="14">238-145-8920 — Familia Gómez (San Nicolás Tetitzintla)</text>
+
+      <!-- Customer Status Card (RN-05 / RN-06) -->
+      <rect x="310" y="236" width="600" height="86" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+      <text x="328" y="262" fill="#14532D" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">✓ Cliente Activo sin Bloqueo por Morosidad (RN-06)</text>
+      <text x="328" y="284" fill="#166534" font-family="Roboto, sans-serif" font-size="12">Dirección: Calle 5 Norte #410, Col. San Nicolás Tetitzintla (Zona 2)</text>
+      <text x="328" y="304" fill="#0F766E" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">Custodia Envases (RN-05): 0 adeudados • Modalidad: Contado Habitacional</text>
+
+      <!-- Quantity & Rule RN-02 Validation -->
+      <text x="310" y="352" fill="#334155" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">2. Cantidad de Garrafones 19L (Ruta Mínima RN-02 &gt;= 2 garrafones):</text>
+      <rect x="310" y="364" width="180" height="54" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+      <text x="400" y="397" fill="#1E3A8A" font-family="Roboto, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">4 Garrafones</text>
+
+      <rect x="510" y="364" width="190" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="605" y="396" fill="#334155" font-family="Roboto, sans-serif" font-size="14" text-anchor="middle">0 Bolsas Hielo ($25)</text>
+
+      <rect x="720" y="364" width="190" height="54" rx="8" fill="#DCFCE7"/>
+      <text x="815" y="396" fill="#15803D" font-family="Roboto, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Total: $80.00</text>
+
+      <!-- Channel & Truck Assignment -->
+      <text x="310" y="450" fill="#334155" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">3. Canal de Entrada y Asignación Automática de Unidad (RF-06):</text>
+      <rect x="310" y="462" width="290" height="48" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+      <text x="455" y="491" fill="#166534" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">● WhatsApp / Llamada Entrante</text>
+      <rect x="620" y="462" width="290" height="48" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+      <text x="765" y="491" fill="#1E40AF" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Camioneta 02 (Tetitzintla) • 12:30</text>
+
+      <!-- Example of RN-06 Morosity Alert Preview -->
+      <rect x="310" y="534" width="600" height="82" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+      <text x="328" y="560" fill="#991B1B" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">⚠️ Regla de Candado Automático RN-06 (Cuando aplica):</text>
+      <text x="328" y="582" fill="#B91C1C" font-family="Roboto, sans-serif" font-size="12">Si el cliente debe &gt;2 envases o tiene factura vencida &gt;7 días, el sistema bloquea</text>
+      <text x="328" y="600" fill="#B91C1C" font-family="Roboto, sans-serif" font-size="12">el despacho hasta liquidar el adeudo o recibir autorización del Administrador.</text>
+
+      <!-- Submit Order Button -->
+      <rect x="310" y="644" width="600" height="64" rx="12" fill="#16A34A"/>
+      <text x="610" y="682" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">REGISTRAR PEDIDO Y ENVIAR A CAMIONETA 02 (ENTER) →</text>
+    </g>
+
+    <!-- Live Queue & Truck Status (Right Column) -->
+    <g id="Panel_Cola_Vivo">
+      <rect x="964" y="92" width="446" height="780" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="990" y="130" fill="#0F172A" font-family="Roboto, sans-serif" font-size="16.5" font-weight="bold">Estado de Flota en Tiempo Real</text>
+
+      <!-- Truck 1 Status -->
+      <rect x="990" y="152" width="394" height="120" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+      <text x="1008" y="180" fill="#92400E" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">Camioneta 01 • Zona Coapan (Sin Red 4G)</text>
+      <text x="1008" y="204" fill="#78350F" font-family="Roboto, sans-serif" font-size="12">Chofer: Juan Pérez • Última sinc: hace 9 min</text>
+      <text x="1008" y="226" fill="#0F172A" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">Stock restante: 18 garrafones llenos disponibles</text>
+      <text x="1008" y="248" fill="#15803D" font-family="Roboto, sans-serif" font-size="11.5">Operando en SQLite local sin interrupción</text>
+
+      <!-- Truck 2 Status -->
+      <rect x="990" y="288" width="394" height="120" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+      <text x="1008" y="316" fill="#166534" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">Camioneta 02 • Centro / Tetitzintla (Online)</text>
+      <text x="1008" y="340" fill="#15803D" font-family="Roboto, sans-serif" font-size="12">Chofer: Miguel Ángel • Sincronización en vivo</text>
+      <text x="1008" y="362" fill="#0F172A" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">Stock restante: 29 garrafones llenos disponibles</text>
+      <text x="1008" y="384" fill="#1E40AF" font-family="Roboto, sans-serif" font-size="11.5">Recibe nuevos pedidos de mostrador al instante</text>
+
+      <!-- Recent Orders List -->
+      <text x="990" y="442" fill="#0F172A" font-family="Roboto, sans-serif" font-size="15" font-weight="bold">Últimos Pedidos Capturados Hoy</text>
+      <rect x="990" y="458" width="394" height="68" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="1006" y="484" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">#108 • Cocina "Doña Concha" (5 Garrafones)</text>
+      <text x="1006" y="506" fill="#0F766E" font-family="Roboto, sans-serif" font-size="11.5">Asignado a C-02 • Crédito RN-03 • 11:10 AM</text>
+
+      <rect x="990" y="538" width="394" height="68" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="1006" y="564" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">#107 • Sr. Roberto Díaz (2 Garrafones • Contado)</text>
+      <text x="1006" y="586" fill="#15803D" font-family="Roboto, sans-serif" font-size="11.5">Entregado por C-01 • Canje 2 envases OK • 10:55 AM</text>
+    </g>
+  </g>
+</svg></div>
+        <div><svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Frame_07_Web_Conciliacion_Corte">
+    <rect width="1440" height="900" fill="#F1F5F9"/>
+    <!-- Left Sidebar -->
+    <rect width="250" height="900" fill="#0F172A"/>
+    <text x="24" y="42" fill="#38BDF8" font-family="Roboto, sans-serif" font-size="19" font-weight="bold">AquaLogix Web</text>
+    <text x="24" y="62" fill="#94A3B8" font-family="Roboto, sans-serif" font-size="11.5">Panel Administrador / Bodega</text>
+
+    <rect x="16" y="96" width="218" height="48" rx="8" fill="#0F172A"/>
+    <text x="32" y="125" fill="#CBD5E1" font-family="Roboto, sans-serif" font-size="13">1. Captura de Pedidos</text>
+    <rect x="16" y="154" width="218" height="48" rx="8" fill="#0F172A"/>
+    <text x="32" y="183" fill="#CBD5E1" font-family="Roboto, sans-serif" font-size="13">2. Zonificación de Rutas</text>
+    <rect x="16" y="212" width="218" height="48" rx="8" fill="#0F172A"/>
+    <text x="32" y="241" fill="#CBD5E1" font-family="Roboto, sans-serif" font-size="13">3. Cuentas de Envases</text>
+    <rect x="16" y="270" width="218" height="48" rx="8" fill="#1E3A8A"/>
+    <text x="32" y="299" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">4. Liquidación y Corte</text>
+
+    <!-- Top Bar -->
+    <rect x="250" width="1190" height="68" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="280" y="42" fill="#0F172A" font-family="Roboto, sans-serif" font-size="18" font-weight="bold">Auditoría y Corte Diario de Liquidación de Ruta (CU-11 • Regla RN-04 • P-08)</text>
+    <rect x="1130" y="16" width="280" height="36" rx="18" fill="#DBEAFE"/>
+    <text x="1270" y="39" fill="#1E40AF" font-family="Roboto, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">04 de Noviembre 2026 • Turno 1</text>
+
+    <!-- KPI Cards Row -->
+    <rect x="280" y="92" width="270" height="110" rx="12" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+    <text x="300" y="122" fill="#64748B" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">SALIDA BODEGA (C-01)</text>
+    <text x="300" y="160" fill="#0F172A" font-family="Roboto, sans-serif" font-size="26" font-weight="bold">45 Garrafones</text>
+    <text x="300" y="184" fill="#16A34A" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold">✓ 100% Justificados en retorno</text>
+
+    <rect x="570" y="92" width="270" height="110" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <text x="590" y="122" fill="#64748B" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">ENVASES VACÍOS + NUEVOS</text>
+    <text x="590" y="160" fill="#1E3A8A" font-family="Roboto, sans-serif" font-size="26" font-weight="bold">36 + 2 ($180)</text>
+    <text x="590" y="184" fill="#2563EB" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold">+ 7 Llenos sobrantes = 45 total</text>
+
+    <rect x="860" y="92" width="270" height="110" rx="12" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+    <text x="880" y="122" fill="#64748B" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">EFECTIVO A RECIBIR EN CAJA</text>
+    <text x="880" y="160" fill="#15803D" font-family="Roboto, sans-serif" font-size="26" font-weight="bold">$1,420.00</text>
+    <text x="880" y="184" fill="#16A34A" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold">$920 Ventas + $500 Fondo</text>
+
+    <rect x="1150" y="92" width="260" height="110" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+    <text x="1170" y="122" fill="#166534" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">DIFERENCIA / DESCUADRE</text>
+    <text x="1170" y="160" fill="#15803D" font-family="Roboto, sans-serif" font-size="26" font-weight="bold">$0.00 MXN</text>
+    <text x="1170" y="184" fill="#166534" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold">✓ 0 Envases faltantes</text>
+
+    <!-- Comparison Table -->
+    <rect x="280" y="224" width="1130" height="640" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="310" y="262" fill="#0F172A" font-family="Roboto, sans-serif" font-size="16" font-weight="bold">Conciliación de 3 Balances Homogéneos, Validación SPEI y Candado de Cierre (ERS v2.0 • RF-11 / RF-12)</text>
+
+    <!-- Table Header -->
+    <rect x="310" y="282" width="1070" height="44" rx="6" fill="#1E3A8A"/>
+    <text x="330" y="309" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">Concepto de Liquidación</text>
+    <text x="690" y="309" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">Reportado App SQLite</text>
+    <text x="920" y="309" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">Conteo Físico Bodega</text>
+    <text x="1180" y="309" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">Estado de Cuadre</text>
+
+    <!-- Row 1 -->
+    <rect x="310" y="326" width="1070" height="54" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="330" y="358" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">1. Envases Vacíos Retornables de 19L (Limpiables y Aptos RN-01)</text>
+    <text x="690" y="358" fill="#334155" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">36 envases</text>
+    <rect x="920" y="336" width="140" height="34" rx="6" fill="#F8FAFC" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="990" y="358" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">36 recibidos</text>
+    <text x="1180" y="358" fill="#16A34A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">✓ Cuadre Exacto</text>
+
+    <!-- Row 2 -->
+    <rect x="310" y="380" width="1070" height="54" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="330" y="412" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">2. Cobro por Envases Dañados / Faltantes ($90.00 MXN c/u • RN-01)</text>
+    <text x="690" y="412" fill="#B45309" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">2 envases ($180.00)</text>
+    <rect x="920" y="390" width="140" height="34" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="990" y="412" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">$180.00 en caja</text>
+    <text x="1180" y="412" fill="#16A34A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">✓ Cuadre Exacto</text>
+
+    <!-- Row 3 -->
+    <rect x="310" y="434" width="1070" height="54" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="330" y="466" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">3. Garrafones Llenos Sellados Devueltos a Bodega (Cancelados / ausentes)</text>
+    <text x="690" y="466" fill="#334155" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">7 garrafones</text>
+    <rect x="920" y="444" width="140" height="34" rx="6" fill="#F8FAFC" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="990" y="466" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">7 reingresados</text>
+    <text x="1180" y="466" fill="#16A34A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">✓ Cuadre Exacto</text>
+
+    <!-- Row 4 -->
+    <rect x="310" y="488" width="1070" height="54" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="330" y="520" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">4. Comprobantes SPEI y Pagarés a Crédito Comercial (RN-03)</text>
+    <text x="690" y="520" fill="#2563EB" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">$120 SPEI + $100 Créd.</text>
+    <rect x="920" y="498" width="140" height="34" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="990" y="520" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Folios Validados</text>
+    <text x="1180" y="520" fill="#16A34A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">✓ Verificados</text>
+
+    <!-- Row 5 -->
+    <rect x="310" y="542" width="1070" height="58" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="330" y="576" fill="#14532D" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">5. EFECTIVO TOTAL ENTREGADO EN VENTANILLA DE ADMINISTRACIÓN</text>
+    <text x="690" y="576" fill="#15803D" font-family="Roboto, sans-serif" font-size="16" font-weight="bold">$1,420.00 MXN</text>
+    <rect x="920" y="554" width="140" height="36" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+    <text x="990" y="577" fill="#15803D" font-family="Roboto, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">$1,420.00</text>
+    <text x="1180" y="576" fill="#15803D" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">✓ SIN DIFERENCIAS</text>
+
+    <!-- Signatures & Close Turn Action -->
+    <rect x="310" y="630" width="510" height="90" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="330" y="658" fill="#475569" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">Conformidad Chofer Repartidor (P-CHO-01):</text>
+    <text x="330" y="684" fill="#16A34A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">✓ Firmado digitalmente vía App Móvil (16:46 hrs)</text>
+
+    <rect x="850" y="630" width="530" height="90" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="870" y="658" fill="#475569" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">Conformidad Administrador / Encargado de Bodega (P-ADM-01):</text>
+    <text x="870" y="684" fill="#1E3A8A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">Listo para cierre contable y liberación de turno</text>
+
+    <rect x="310" y="750" width="1070" height="68" rx="12" fill="#16A34A"/>
+    <text x="845" y="790" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="17" font-weight="bold" text-anchor="middle">✓ APROBAR LIQUIDACIÓN, CERRAR TURNO Y EMITIR HOJA DE CUADRE DIARIO (RN-04)</text>
+  </g>
+</svg></div>
+      </div>
+    </div>
+    <div id="s1" class="screen-view"><svg width="390" height="844" viewBox="0 0 390 844" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Frame_01_Movil_Hoja_Carga">
+    <rect width="390" height="844" rx="24" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+    <!-- Status Bar -->
+    <rect width="390" height="44" rx="24" fill="#0F172A"/>
+    <rect y="20" width="390" height="24" fill="#0F172A"/>
+    <text x="24" y="27" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">07:30 AM</text>
+    <rect x="280" y="12" width="90" height="22" rx="11" fill="#16A34A"/>
+    <text x="325" y="27" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">ONLINE 4G</text>
+
+    <!-- App Header -->
+    <rect y="44" width="390" height="72" fill="#1E3A8A"/>
+    <text x="20" y="72" fill="#93C5FD" font-family="Roboto, sans-serif" font-size="11" font-weight="bold">AQUALOGIX MÓVIL • RF-07 / P-01</text>
+    <text x="20" y="98" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="18" font-weight="bold">1. Hoja de Carga Matutina</text>
+
+    <!-- Driver & Truck Card -->
+    <g id="Card_Unidad">
+      <rect x="16" y="132" width="358" height="92" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="28" y="148" width="54" height="54" rx="12" fill="#DBEAFE"/>
+      <text x="55" y="181" fill="#1E40AF" font-family="Roboto, sans-serif" font-size="17" font-weight="bold" text-anchor="middle">C-01</text>
+      <text x="94" y="162" fill="#0F172A" font-family="Roboto, sans-serif" font-size="14.5" font-weight="bold">Camioneta 01 (Nissan NP300)</text>
+      <text x="94" y="183" fill="#475569" font-family="Roboto, sans-serif" font-size="12">Chofer: Juan Pérez (ID: P-CHO-01)</text>
+      <text x="94" y="203" fill="#0F766E" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">Ruta: Centro + Sta. María Coapan</text>
+    </g>
+
+    <!-- Inventory Checklist -->
+    <text x="20" y="248" fill="#1E293B" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">Inventario Físico Cargado en Bodega</text>
+
+    <g id="Item_Garrafones">
+      <rect x="16" y="260" width="358" height="82" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+      <text x="28" y="292" fill="#1E3A8A" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">Garrafones 19L Llenos</text>
+      <text x="28" y="314" fill="#475569" font-family="Roboto, sans-serif" font-size="11.5">Sellados y verificados en bodega</text>
+      <rect x="292" y="275" width="68" height="52" rx="10" fill="#1E3A8A"/>
+      <text x="326" y="308" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">45</text>
+    </g>
+
+    <g id="Item_Envases_Nuevos">
+      <rect x="16" y="354" width="358" height="76" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="28" y="384" fill="#0F172A" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">Envases Nuevos ($90 RN-01)</text>
+      <text x="28" y="405" fill="#64748B" font-family="Roboto, sans-serif" font-size="11.5">Stock para reposición de rotos</text>
+      <rect x="292" y="366" width="68" height="52" rx="10" fill="#F1F5F9"/>
+      <text x="326" y="399" fill="#0F172A" font-family="Roboto, sans-serif" font-size="19" font-weight="bold" text-anchor="middle">05</text>
+    </g>
+
+    <g id="Item_Hielo_Cambio">
+      <rect x="16" y="442" width="172" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="28" y="470" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">Bolsas Hielo 5kg</text>
+      <text x="28" y="498" fill="#0284C7" font-family="Roboto, sans-serif" font-size="18" font-weight="bold">12 pzas</text>
+
+      <rect x="202" y="442" width="172" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="214" y="470" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">Fondo Morralla</text>
+      <text x="214" y="498" fill="#15803D" font-family="Roboto, sans-serif" font-size="18" font-weight="bold">$500.00</text>
+    </g>
+
+    <!-- Offline Cache Notice -->
+    <rect x="16" y="530" width="358" height="66" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="28" y="556" fill="#166534" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">✓ Base SQLite Sincronizada (24 Pedidos)</text>
+    <text x="28" y="576" fill="#15803D" font-family="Roboto, sans-serif" font-size="11.5">Lista para operar sin red en Sta. María Coapan</text>
+
+    <!-- PIN / Biometric Confirmation (RNF-01 >= 48dp) -->
+    <text x="20" y="624" fill="#1E293B" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">PIN de Conformidad del Chofer (RN-05):</text>
+    <g id="PIN_Boxes">
+      <rect x="16" y="636" width="78" height="54" rx="10" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+      <text x="55" y="670" fill="#0F172A" font-family="Roboto, sans-serif" font-size="22" font-weight="bold" text-anchor="middle">•</text>
+      <rect x="108" y="636" width="78" height="54" rx="10" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+      <text x="147" y="670" fill="#0F172A" font-family="Roboto, sans-serif" font-size="22" font-weight="bold" text-anchor="middle">•</text>
+      <rect x="200" y="636" width="78" height="54" rx="10" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+      <text x="239" y="670" fill="#0F172A" font-family="Roboto, sans-serif" font-size="22" font-weight="bold" text-anchor="middle">•</text>
+      <rect x="292" y="636" width="82" height="54" rx="10" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+      <text x="333" y="670" fill="#0F172A" font-family="Roboto, sans-serif" font-size="22" font-weight="bold" text-anchor="middle">8</text>
+    </g>
+
+    <!-- Giant Action Button (64dp height for wet hands/gloves) -->
+    <g id="Btn_Firmar_Salida">
+      <rect x="16" y="712" width="358" height="66" rx="14" fill="#16A34A"/>
+      <text x="195" y="751" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">FIRMAR CARGA E INICIAR RUTA →</text>
+    </g>
+
+    <!-- Bottom Spec Tag -->
+    <text x="195" y="812" fill="#64748B" font-family="Roboto, sans-serif" font-size="10.5" text-anchor="middle">RNF-01: Botones &gt;= 48dp • Alto Contraste • RN-04/RN-05</text>
+  </g>
+</svg></div>
+    <div id="s2" class="screen-view"><svg width="390" height="844" viewBox="0 0 390 844" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Frame_02_Movil_Ruta_Offline">
+    <rect width="390" height="844" rx="24" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+    <!-- Status Bar Offline Alert -->
+    <rect width="390" height="44" rx="24" fill="#7C2D12"/>
+    <rect y="20" width="390" height="24" fill="#7C2D12"/>
+    <text x="20" y="27" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">11:15 AM • Coapan</text>
+    <rect x="242" y="11" width="132" height="22" rx="11" fill="#F59E0B"/>
+    <text x="308" y="26" fill="#0F172A" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">⚡ SIN RED • SQLITE</text>
+
+    <!-- Offline Persistence Banner (T-05 / RF-10 / RNF-02) -->
+    <rect y="44" width="390" height="62" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="18" y="67" fill="#92400E" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold">MODO OFFLINE ACTIVO (IndexedDB + Outbox SQLite • RNF-02)</text>
+    <text x="18" y="87" fill="#78350F" font-family="Roboto, sans-serif" font-size="10.5">✓ Eventos en PENDIENTE_ACK (sobrevive F5/reinicio • UUID idempotente).</text>
+
+    <!-- Route Progress Header -->
+    <rect y="106" width="390" height="66" fill="#1E3A8A"/>
+    <text x="20" y="133" fill="#93C5FD" font-family="Roboto, sans-serif" font-size="11" font-weight="bold">PARADAS ZONIFICADAS • CAMIONETA 01</text>
+    <text x="20" y="156" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="16.5" font-weight="bold">2. Hoja de Ruta (14 de 24 listas)</text>
+
+    <!-- Stop Card 1: Completed & Queued in SQLite -->
+    <g id="Card_Parada_14">
+      <rect x="16" y="186" width="358" height="106" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+      <rect x="28" y="200" width="146" height="24" rx="6" fill="#DCFCE7"/>
+      <text x="101" y="216" fill="#166534" font-family="Roboto, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">✓ GUARDADO EN SQLITE</text>
+      <text x="356" y="216" fill="#64748B" font-family="Roboto, sans-serif" font-size="10.5" text-anchor="end">UUID: 8f9a-21c</text>
+      <text x="28" y="244" fill="#0F172A" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">#14 • Abarrotes "La Guadalupana"</text>
+      <text x="28" y="264" fill="#475569" font-family="Roboto, sans-serif" font-size="11.5">Calle Hidalgo #42 • 4 Garrafones • Pagado $80</text>
+      <text x="28" y="281" fill="#15803D" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold">Canjeados: 4 de 4 (Pendiente subir al volver red)</text>
+    </g>
+
+    <!-- Stop Card 2: CURRENT ACTIVE STOP -->
+    <g id="Card_Parada_15_Activa">
+      <rect x="16" y="306" width="358" height="236" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+      <rect x="28" y="320" width="146" height="26" rx="6" fill="#DBEAFE"/>
+      <text x="101" y="337" fill="#1E40AF" font-family="Roboto, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">● PARADA ACTUAL #15</text>
+      <rect x="246" y="320" width="114" height="26" rx="6" fill="#FEF3C7"/>
+      <text x="303" y="337" fill="#B45309" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">Deuda: 1 Envase</text>
+
+      <text x="28" y="370" fill="#0F172A" font-family="Roboto, sans-serif" font-size="15.5" font-weight="bold">Restaurante "El Sabor de Tehuacán"</text>
+      <text x="28" y="392" fill="#334155" font-family="Roboto, sans-serif" font-size="12">Av. Reforma Sur #312 • Cliente Comercial (RN-03)</text>
+
+      <rect x="28" y="406" width="334" height="52" rx="8" fill="#F1F5F9"/>
+      <text x="40" y="428" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">Pedido Solicitado: 3 Garrafones 19L</text>
+      <text x="40" y="446" fill="#0F766E" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold">Crédito Autorizado (Plazo 7 días) o Contado</text>
+
+      <!-- Giant Touch Buttons >= 56dp -->
+      <rect x="28" y="470" width="222" height="56" rx="12" fill="#2563EB"/>
+      <text x="139" y="503" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">INSPECCIONAR ENVASE →</text>
+
+      <rect x="258" y="470" width="102" height="56" rx="12" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5"/>
+      <text x="309" y="503" fill="#B91C1C" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">AUSENTE</text>
+    </g>
+
+    <!-- Stop Card 3: Next Stop -->
+    <g id="Card_Parada_16">
+      <rect x="16" y="556" width="358" height="102" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="28" y="582" fill="#64748B" font-family="Roboto, sans-serif" font-size="11" font-weight="bold">SIGUIENTE PARADA #16 (A 350 metros)</text>
+      <text x="28" y="606" fill="#0F172A" font-family="Roboto, sans-serif" font-size="14.5" font-weight="bold">Familia Martínez (Domicilio Particular)</text>
+      <text x="28" y="626" fill="#475569" font-family="Roboto, sans-serif" font-size="12">Privada 5 de Mayo #18 • 2 Garrafones (RN-02)</text>
+      <text x="28" y="644" fill="#0F766E" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold">Saldo de envases: 0 adeudos</text>
+    </g>
+
+    <!-- Quick Truck Stock Bar -->
+    <rect x="16" y="672" width="358" height="64" rx="12" fill="#0F172A"/>
+    <text x="32" y="698" fill="#94A3B8" font-family="Roboto, sans-serif" font-size="11">EN CAMIONETA AHORA:</text>
+    <text x="32" y="720" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="14.5" font-weight="bold">18 Llenos  |  27 Vacíos  |  $1,140 Caja</text>
+
+    <!-- Bottom Navigation -->
+    <rect y="756" width="390" height="88" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="16" y="768" width="112" height="54" rx="10" fill="#EFF6FF"/>
+    <text x="72" y="800" fill="#1D4ED8" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">1. RUTA</text>
+    <rect x="139" y="768" width="112" height="54" rx="10" fill="#F8FAFC"/>
+    <text x="195" y="800" fill="#475569" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">2. ENVASES</text>
+    <rect x="262" y="768" width="112" height="54" rx="10" fill="#F8FAFC"/>
+    <text x="318" y="800" fill="#475569" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">3. CUADRE</text>
+  </g>
+</svg></div>
+    <div id="s3" class="screen-view"><svg width="390" height="844" viewBox="0 0 390 844" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Frame_03_Movil_Inspeccion_RN01">
+    <rect width="390" height="844" rx="24" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+    <!-- Status Bar -->
+    <rect width="390" height="44" rx="24" fill="#7C2D12"/>
+    <rect y="20" width="390" height="24" fill="#7C2D12"/>
+    <text x="20" y="27" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">11:17 AM • Parada #15</text>
+    <rect x="242" y="11" width="132" height="22" rx="11" fill="#F59E0B"/>
+    <text x="308" y="26" fill="#0F172A" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">⚡ SIN RED • SQLITE</text>
+
+    <!-- Header -->
+    <rect y="44" width="390" height="74" fill="#1E3A8A"/>
+    <text x="20" y="70" fill="#93C5FD" font-family="Roboto, sans-serif" font-size="11" font-weight="bold">PASO 1 DE 2 • REGLA RN-01 (CU-07 / T-02)</text>
+    <text x="20" y="96" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="17" font-weight="bold">3. Inspección Física de Envase 19L</text>
+
+    <!-- Order Context Banner -->
+    <rect x="16" y="130" width="358" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="28" y="155" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13.5" font-weight="bold">Cliente: Restaurante "El Sabor de Tehuacán"</text>
+    <text x="28" y="176" fill="#475569" font-family="Roboto, sans-serif" font-size="11.5">Solicita: 3 Garrafones • Revisa boca, olor y fisuras</text>
+
+    <!-- Instruction Title -->
+    <text x="20" y="216" fill="#1E293B" font-family="Roboto, sans-serif" font-size="13.5" font-weight="bold">Selecciona el estado de los envases recibidos:</text>
+
+    <!-- OPTION 1: ENVASE CONFORME (CANJE 1 A 1) -->
+    <g id="Btn_Opcion1_Conforme">
+      <rect x="16" y="230" width="358" height="126" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/>
+      <rect x="28" y="246" width="44" height="44" rx="22" fill="#16A34A"/>
+      <text x="50" y="275" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="19" font-weight="bold" text-anchor="middle">✓</text>
+      <text x="84" y="262" fill="#14532D" font-family="Roboto, sans-serif" font-size="14.5" font-weight="bold">1. Envases Aptos (Canje 1 a 1)</text>
+      <text x="84" y="282" fill="#166534" font-family="Roboto, sans-serif" font-size="11.5">Plástico rígido, limpio y sin fisuras.</text>
+      <rect x="84" y="298" width="268" height="40" rx="8" fill="#DCFCE7"/>
+      <text x="218" y="323" fill="#15803D" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">Cargo por envase: $0.00 MXN</text>
+    </g>
+
+    <!-- OPTION 2: ENVASE NO CONFORME / ROTO / SIN ENVASE (+$90 MXN) -->
+    <g id="Btn_Opcion2_Cobro90">
+      <rect x="16" y="370" width="358" height="162" rx="14" fill="#FFFBEB" stroke="#D97706" stroke-width="3"/>
+      <rect x="28" y="386" width="44" height="44" rx="22" fill="#D97706"/>
+      <text x="50" y="415" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="19" font-weight="bold" text-anchor="middle">!</text>
+      <text x="84" y="402" fill="#78350F" font-family="Roboto, sans-serif" font-size="14.5" font-weight="bold">2. Fisurado / Dañado / Sin Envase</text>
+      <text x="84" y="422" fill="#92400E" font-family="Roboto, sans-serif" font-size="11.5">Entrega 2 aptos y 1 con fisura en base.</text>
+
+      <!-- Counter for broken bottles -->
+      <rect x="28" y="440" width="334" height="42" rx="8" fill="#FEF3C7"/>
+      <text x="40" y="466" fill="#78350F" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">Envases a cobrar ($90):</text>
+      <rect x="242" y="446" width="32" height="30" rx="6" fill="#FFFFFF" stroke="#D97706"/>
+      <text x="258" y="467" fill="#78350F" font-family="Roboto, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">-</text>
+      <text x="292" y="467" fill="#0F172A" font-family="Roboto, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">1</text>
+      <rect x="312" y="446" width="32" height="30" rx="6" fill="#FFFFFF" stroke="#D97706"/>
+      <text x="328" y="467" fill="#78350F" font-family="Roboto, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">+</text>
+
+      <rect x="28" y="490" width="334" height="28" rx="6" fill="#D97706"/>
+      <text x="195" y="509" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle">CARGO AUTOMÁTICO: +$90.00 MXN (RN-01)</text>
+    </g>
+
+    <!-- OPTION 3: CLIENTE RECHAZA PAGAR $90 (CANCELAR ENTREGA) -->
+    <g id="Btn_Opcion3_Cancelar">
+      <rect x="16" y="546" width="358" height="122" rx="14" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+      <rect x="28" y="562" width="44" height="44" rx="22" fill="#DC2626"/>
+      <text x="50" y="590" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="17" font-weight="bold" text-anchor="middle">✕</text>
+      <text x="84" y="578" fill="#7F1D1D" font-family="Roboto, sans-serif" font-size="14.5" font-weight="bold">3. Cliente Rechaza Pagar $90</text>
+      <text x="84" y="598" fill="#991B1B" font-family="Roboto, sans-serif" font-size="11.5">Prohibido fiar envases (RN-01 / RN-05).</text>
+      <rect x="84" y="614" width="268" height="38" rx="8" fill="#FEE2E2"/>
+      <text x="218" y="638" fill="#B91C1C" font-family="Roboto, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Cancelar garrafón / Retirar a unidad</text>
+    </g>
+
+    <!-- Primary Continue Button (64dp) -->
+    <rect x="16" y="692" width="358" height="68" rx="14" fill="#1E3A8A"/>
+    <text x="195" y="724" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">CONTINUAR AL COBRO ($150.00 MXN) →</text>
+    <text x="195" y="746" fill="#93C5FD" font-family="Roboto, sans-serif" font-size="11.5" text-anchor="middle">3 Agua ($60) + 1 Envase Nuevo RN-01 ($90)</text>
+
+    <text x="195" y="808" fill="#64748B" font-family="Roboto, sans-serif" font-size="10.5" text-anchor="middle">Diseño HCD P2-A2: Evita fricción mostrando política RN-01</text>
+  </g>
+</svg></div>
+    <div id="s4" class="screen-view"><svg width="390" height="844" viewBox="0 0 390 844" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Frame_04_Movil_Cobro_Multimodal">
+    <rect width="390" height="844" rx="24" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+    <!-- Status Bar -->
+    <rect width="390" height="44" rx="24" fill="#7C2D12"/>
+    <rect y="20" width="390" height="24" fill="#7C2D12"/>
+    <text x="20" y="27" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">11:18 AM • Parada #15</text>
+    <rect x="242" y="11" width="132" height="22" rx="11" fill="#F59E0B"/>
+    <text x="308" y="26" fill="#0F172A" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">⚡ SIN RED • SQLITE</text>
+
+    <!-- Header -->
+    <rect y="44" width="390" height="74" fill="#1E3A8A"/>
+    <text x="20" y="70" fill="#93C5FD" font-family="Roboto, sans-serif" font-size="11" font-weight="bold">PASO 2 DE 2 • COBRO MULTIMODAL (CU-08 / T-04)</text>
+    <text x="20" y="96" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="17" font-weight="bold">4. Liquidación de Entrega en Sitio</text>
+
+    <!-- Summary Receipt Card -->
+    <rect x="16" y="130" width="358" height="122" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="28" y="156" fill="#475569" font-family="Roboto, sans-serif" font-size="12">3 × Garrafón Agua Purificada 19L ($20)</text>
+    <text x="356" y="156" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">$60.00</text>
+    <text x="28" y="180" fill="#B45309" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">1 × Reposición Envase 19L (RN-01)</text>
+    <text x="356" y="180" fill="#B45309" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">+$90.00</text>
+    <line x1="28" y1="194" x2="356" y2="194" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="28" y="226" fill="#0F172A" font-family="Roboto, sans-serif" font-size="16" font-weight="bold">TOTAL A COBRAR:</text>
+    <text x="356" y="230" fill="#16A34A" font-family="Roboto, sans-serif" font-size="22" font-weight="bold" text-anchor="end">$150.00</text>
+
+    <!-- Payment Modality Selector -->
+    <text x="20" y="274" fill="#1E293B" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">Pago Mixto Validado (Envase $90 Contado • RN-01/D-05):</text>
+
+    <!-- Cash Input -->
+    <g id="Card_Pago_Efectivo">
+      <rect x="16" y="286" width="358" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="28" y="316" fill="#0F172A" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">💵 Efectivo Aplicado (Contado)</text>
+      <text x="28" y="338" fill="#64748B" font-family="Roboto, sans-serif" font-size="11">Calcula cambio en sitio en centavos MXN</text>
+      <rect x="250" y="298" width="108" height="50" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+      <text x="304" y="329" fill="#0F172A" font-family="Roboto, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">$0.00</text>
+    </g>
+
+    <!-- Transfer Input -->
+    <g id="Card_Pago_Transferencia">
+      <rect x="16" y="372" width="358" height="74" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+      <text x="28" y="400" fill="#1E3A8A" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">📱 SPEI Contado • Folio: 8492</text>
+      <text x="28" y="422" fill="#B45309" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold">Estado: PENDIENTE_VALIDACION (Bloquea cierre)</text>
+      <rect x="250" y="384" width="108" height="50" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+      <text x="304" y="415" fill="#0F172A" font-family="Roboto, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">$90.00</text>
+    </g>
+
+    <!-- Commercial Credit Option (RN-03) -->
+    <g id="Card_Pago_Credito">
+      <rect x="16" y="458" width="358" height="68" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+      <text x="28" y="486" fill="#14532D" font-family="Roboto, sans-serif" font-size="13.5" font-weight="bold">📝 Crédito Comercial (Plazo 7 días)</text>
+      <text x="28" y="506" fill="#15803D" font-family="Roboto, sans-serif" font-size="10.5">Solo agua ($60) • $90 envase cubierto contado</text>
+      <rect x="250" y="468" width="108" height="48" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+      <text x="304" y="498" fill="#15803D" font-family="Roboto, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">$60.00</text>
+    </g>
+
+    <!-- Customer Digital Signature Box -->
+    <text x="20" y="550" fill="#1E293B" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">Firma o Confirmación en Pantalla (Nota Digital):</text>
+    <rect x="16" y="560" width="358" height="90" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <path d="M 80 615 Q 130 572 165 612 T 250 592 T 310 608" stroke="#1E3A8A" stroke-width="3" fill="none"/>
+    <text x="344" y="640" fill="#64748B" font-family="Roboto, sans-serif" font-size="10.5" text-anchor="end">Limpiar firma</text>
+
+    <!-- Giant Submit Button (68dp) -->
+    <rect x="16" y="668" width="358" height="72" rx="14" fill="#16A34A"/>
+    <text x="195" y="700" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="15.5" font-weight="bold" text-anchor="middle">✓ GUARDAR ENTREGA EN SQLITE</text>
+    <text x="195" y="722" fill="#DCFCE7" font-family="Roboto, sans-serif" font-size="11" text-anchor="middle">Vibración háptica + Encolado automático UUID</text>
+
+    <!-- Back Button -->
+    <rect x="16" y="752" width="358" height="52" rx="12" fill="#E2E8F0"/>
+    <text x="195" y="783" fill="#334155" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">← Volver a Inspección de Envase</text>
+  </g>
+</svg></div>
+    <div id="s5" class="screen-view"><svg width="390" height="844" viewBox="0 0 390 844" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Frame_05_Movil_PreLiquidacion">
+    <rect width="390" height="844" rx="24" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+    <!-- Status Bar -->
+    <rect width="390" height="44" rx="24" fill="#0F172A"/>
+    <rect y="20" width="390" height="24" fill="#0F172A"/>
+    <text x="20" y="27" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">04:45 PM • En Planta</text>
+    <rect x="248" y="11" width="126" height="22" rx="11" fill="#16A34A"/>
+    <text x="311" y="26" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">✓ SINCRONIZADO</text>
+
+    <!-- Header -->
+    <rect y="44" width="390" height="74" fill="#1E3A8A"/>
+    <text x="20" y="70" fill="#93C5FD" font-family="Roboto, sans-serif" font-size="11" font-weight="bold">REGLA RN-04 • BALANCE CERO (RF-11 / US-10)</text>
+    <text x="20" y="96" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="17" font-weight="bold">5. Pre-Liquidación de Ruta C-01</text>
+
+    <!-- Zero Balance Formula Status -->
+    <rect x="16" y="130" width="358" height="78" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+    <text x="195" y="156" fill="#166534" font-family="Roboto, sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle">✓ 3 BALANCES HOMOGÉNEOS (ERS v2.0 • D-02)</text>
+    <text x="195" y="178" fill="#15803D" font-family="Roboto, sans-serif" font-size="11.5" text-anchor="middle">Producto (45u) • Custodia (45u) • Dinero MXN</text>
+    <text x="195" y="196" fill="#15803D" font-family="Roboto, sans-serif" font-size="10.5" text-anchor="middle">0 eventos PENDIENTE_ACK • SPEI validados</text>
+
+    <!-- Physical Bottle Reconciliation -->
+    <text x="20" y="232" fill="#1E293B" font-family="Roboto, sans-serif" font-size="13.5" font-weight="bold">1. Arqueo Físico de Envases p/ Descarga:</text>
+    <rect x="16" y="242" width="358" height="156" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="28" y="270" fill="#334155" font-family="Roboto, sans-serif" font-size="12">• Garrafones Llenos al Iniciar Turno:</text>
+    <text x="356" y="270" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">45 pzas</text>
+    <text x="28" y="298" fill="#334155" font-family="Roboto, sans-serif" font-size="12">• Vacíos Recuperados (Canje 1 a 1):</text>
+    <text x="356" y="298" fill="#1E40AF" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">36 pzas</text>
+    <text x="28" y="326" fill="#B45309" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">• Envases Nuevos Cobrados ($90 RN-01):</text>
+    <text x="356" y="326" fill="#B45309" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">2 pzas</text>
+    <text x="28" y="354" fill="#15803D" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">• Llenos Sobrantes (No vendidos):</text>
+    <text x="356" y="354" fill="#15803D" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">7 pzas</text>
+    <line x1="28" y1="368" x2="356" y2="368" stroke="#CBD5E1"/>
+    <text x="28" y="388" fill="#0F172A" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">Total Justificado ante Bodega:</text>
+    <text x="356" y="388" fill="#16A34A" font-family="Roboto, sans-serif" font-size="14" font-weight="bold" text-anchor="end">45 / 45 pzas</text>
+
+    <!-- Cash & Financial Reconciliation -->
+    <text x="20" y="426" fill="#1E293B" font-family="Roboto, sans-serif" font-size="13.5" font-weight="bold">2. Arqueo de Dinero y Comprobantes:</text>
+    <rect x="16" y="436" width="358" height="196" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="28" y="464" fill="#475569" font-family="Roboto, sans-serif" font-size="12">Venta Agua (38 garrafones × $20):</text>
+    <text x="356" y="464" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">$760.00</text>
+    <text x="28" y="488" fill="#475569" font-family="Roboto, sans-serif" font-size="12">Reposición 2 Envases RN-01 (2 × $90):</text>
+    <text x="356" y="488" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">$180.00</text>
+    <text x="28" y="512" fill="#475569" font-family="Roboto, sans-serif" font-size="12">Venta Bolsas de Hielo (8 × $25):</text>
+    <text x="356" y="512" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">$200.00</text>
+    <text x="28" y="536" fill="#2563EB" font-family="Roboto, sans-serif" font-size="12">(-) Pagos por Transferencia SPEI:</text>
+    <text x="356" y="536" fill="#2563EB" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">-$120.00</text>
+    <text x="28" y="560" fill="#7C3AED" font-family="Roboto, sans-serif" font-size="12">(-) Notas Crédito Autorizado (RN-03):</text>
+    <text x="356" y="560" fill="#7C3AED" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="end">-$100.00</text>
+    <line x1="28" y1="574" x2="356" y2="574" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="28" y="600" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13.5" font-weight="bold">EFECTIVO NETO VENTAS:</text>
+    <text x="356" y="600" fill="#16A34A" font-family="Roboto, sans-serif" font-size="16" font-weight="bold" text-anchor="end">$920.00</text>
+    <text x="28" y="620" fill="#64748B" font-family="Roboto, sans-serif" font-size="11">(+) Fondo inicial ($500) = Entregar $1,420.00</text>
+
+    <!-- Action Button -->
+    <rect x="16" y="656" width="358" height="72" rx="14" fill="#1E3A8A"/>
+    <text x="195" y="688" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">GENERAR QR DE ENTREGA A CAJA →</text>
+    <text x="195" y="710" fill="#93C5FD" font-family="Roboto, sans-serif" font-size="11" text-anchor="middle">Listo para firma con Administrador (CU-11)</text>
+  </g>
+</svg></div>
+    <div id="s6" class="screen-view"><svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Frame_06_Web_Recepcion_Pedidos">
+    <rect width="1440" height="900" fill="#F1F5F9"/>
+    <!-- Left Sidebar -->
+    <rect width="250" height="900" fill="#0F172A"/>
+    <text x="24" y="42" fill="#38BDF8" font-family="Roboto, sans-serif" font-size="19" font-weight="bold">AquaLogix Web</text>
+    <text x="24" y="62" fill="#94A3B8" font-family="Roboto, sans-serif" font-size="11.5">Manantiales de Tehuacán</text>
+
+    <rect x="16" y="96" width="218" height="48" rx="8" fill="#1E3A8A"/>
+    <text x="32" y="125" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">1. Captura de Pedidos</text>
+    <rect x="16" y="154" width="218" height="48" rx="8" fill="#0F172A"/>
+    <text x="32" y="183" fill="#CBD5E1" font-family="Roboto, sans-serif" font-size="13">2. Zonificación de Rutas</text>
+    <rect x="16" y="212" width="218" height="48" rx="8" fill="#0F172A"/>
+    <text x="32" y="241" fill="#CBD5E1" font-family="Roboto, sans-serif" font-size="13">3. Cuentas de Envases</text>
+    <rect x="16" y="270" width="218" height="48" rx="8" fill="#0F172A"/>
+    <text x="32" y="299" fill="#CBD5E1" font-family="Roboto, sans-serif" font-size="13">4. Liquidación y Corte</text>
+
+    <!-- Top Bar -->
+    <rect x="250" width="1190" height="68" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="280" y="42" fill="#0F172A" font-family="Roboto, sans-serif" font-size="18" font-weight="bold">Consola de Recepción Multicanal (WhatsApp / Teléfono • RF-04 / T-07)</text>
+    <rect x="1130" y="16" width="280" height="36" rx="18" fill="#DCFCE7"/>
+    <text x="1270" y="39" fill="#166534" font-family="Roboto, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Stock Bodega: 210 Garrafones Llenos</text>
+
+    <!-- Fast Capture Form (Left Column) -->
+    <g id="Panel_Formulario_Rapido">
+      <rect x="280" y="92" width="660" height="780" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="310" y="130" fill="#1E3A8A" font-family="Roboto, sans-serif" font-size="16.5" font-weight="bold">Registro Rápido por Teclado (&lt; 15 segundos • CP-14)</text>
+
+      <!-- Search Customer -->
+      <text x="310" y="164" fill="#334155" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">1. Buscar Cliente por Teléfono o Nombre (Atajo: F2):</text>
+      <rect x="310" y="174" width="600" height="48" rx="8" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+      <text x="326" y="203" fill="#0F172A" font-family="Roboto, sans-serif" font-size="14">238-145-8920 — Familia Gómez (San Nicolás Tetitzintla)</text>
+
+      <!-- Customer Status Card (RN-05 / RN-06) -->
+      <rect x="310" y="236" width="600" height="86" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+      <text x="328" y="262" fill="#14532D" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">✓ Cliente Activo sin Bloqueo por Morosidad (RN-06)</text>
+      <text x="328" y="284" fill="#166534" font-family="Roboto, sans-serif" font-size="12">Dirección: Calle 5 Norte #410, Col. San Nicolás Tetitzintla (Zona 2)</text>
+      <text x="328" y="304" fill="#0F766E" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">Custodia Envases (RN-05): 0 adeudados • Modalidad: Contado Habitacional</text>
+
+      <!-- Quantity & Rule RN-02 Validation -->
+      <text x="310" y="352" fill="#334155" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">2. Cantidad de Garrafones 19L (Ruta Mínima RN-02 &gt;= 2 garrafones):</text>
+      <rect x="310" y="364" width="180" height="54" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+      <text x="400" y="397" fill="#1E3A8A" font-family="Roboto, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">4 Garrafones</text>
+
+      <rect x="510" y="364" width="190" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="605" y="396" fill="#334155" font-family="Roboto, sans-serif" font-size="14" text-anchor="middle">0 Bolsas Hielo ($25)</text>
+
+      <rect x="720" y="364" width="190" height="54" rx="8" fill="#DCFCE7"/>
+      <text x="815" y="396" fill="#15803D" font-family="Roboto, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Total: $80.00</text>
+
+      <!-- Channel & Truck Assignment -->
+      <text x="310" y="450" fill="#334155" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">3. Canal de Entrada y Asignación Automática de Unidad (RF-06):</text>
+      <rect x="310" y="462" width="290" height="48" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+      <text x="455" y="491" fill="#166534" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">● WhatsApp / Llamada Entrante</text>
+      <rect x="620" y="462" width="290" height="48" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+      <text x="765" y="491" fill="#1E40AF" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Camioneta 02 (Tetitzintla) • 12:30</text>
+
+      <!-- Example of RN-06 Morosity Alert Preview -->
+      <rect x="310" y="534" width="600" height="82" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+      <text x="328" y="560" fill="#991B1B" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">⚠️ Regla de Candado Automático RN-06 (Cuando aplica):</text>
+      <text x="328" y="582" fill="#B91C1C" font-family="Roboto, sans-serif" font-size="12">Si el cliente debe &gt;2 envases o tiene factura vencida &gt;7 días, el sistema bloquea</text>
+      <text x="328" y="600" fill="#B91C1C" font-family="Roboto, sans-serif" font-size="12">el despacho hasta liquidar el adeudo o recibir autorización del Administrador.</text>
+
+      <!-- Submit Order Button -->
+      <rect x="310" y="644" width="600" height="64" rx="12" fill="#16A34A"/>
+      <text x="610" y="682" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">REGISTRAR PEDIDO Y ENVIAR A CAMIONETA 02 (ENTER) →</text>
+    </g>
+
+    <!-- Live Queue & Truck Status (Right Column) -->
+    <g id="Panel_Cola_Vivo">
+      <rect x="964" y="92" width="446" height="780" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="990" y="130" fill="#0F172A" font-family="Roboto, sans-serif" font-size="16.5" font-weight="bold">Estado de Flota en Tiempo Real</text>
+
+      <!-- Truck 1 Status -->
+      <rect x="990" y="152" width="394" height="120" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+      <text x="1008" y="180" fill="#92400E" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">Camioneta 01 • Zona Coapan (Sin Red 4G)</text>
+      <text x="1008" y="204" fill="#78350F" font-family="Roboto, sans-serif" font-size="12">Chofer: Juan Pérez • Última sinc: hace 9 min</text>
+      <text x="1008" y="226" fill="#0F172A" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">Stock restante: 18 garrafones llenos disponibles</text>
+      <text x="1008" y="248" fill="#15803D" font-family="Roboto, sans-serif" font-size="11.5">Operando en SQLite local sin interrupción</text>
+
+      <!-- Truck 2 Status -->
+      <rect x="990" y="288" width="394" height="120" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+      <text x="1008" y="316" fill="#166534" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">Camioneta 02 • Centro / Tetitzintla (Online)</text>
+      <text x="1008" y="340" fill="#15803D" font-family="Roboto, sans-serif" font-size="12">Chofer: Miguel Ángel • Sincronización en vivo</text>
+      <text x="1008" y="362" fill="#0F172A" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">Stock restante: 29 garrafones llenos disponibles</text>
+      <text x="1008" y="384" fill="#1E40AF" font-family="Roboto, sans-serif" font-size="11.5">Recibe nuevos pedidos de mostrador al instante</text>
+
+      <!-- Recent Orders List -->
+      <text x="990" y="442" fill="#0F172A" font-family="Roboto, sans-serif" font-size="15" font-weight="bold">Últimos Pedidos Capturados Hoy</text>
+      <rect x="990" y="458" width="394" height="68" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="1006" y="484" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">#108 • Cocina "Doña Concha" (5 Garrafones)</text>
+      <text x="1006" y="506" fill="#0F766E" font-family="Roboto, sans-serif" font-size="11.5">Asignado a C-02 • Crédito RN-03 • 11:10 AM</text>
+
+      <rect x="990" y="538" width="394" height="68" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="1006" y="564" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">#107 • Sr. Roberto Díaz (2 Garrafones • Contado)</text>
+      <text x="1006" y="586" fill="#15803D" font-family="Roboto, sans-serif" font-size="11.5">Entregado por C-01 • Canje 2 envases OK • 10:55 AM</text>
+    </g>
+  </g>
+</svg></div>
+    <div id="s7" class="screen-view"><svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Frame_07_Web_Conciliacion_Corte">
+    <rect width="1440" height="900" fill="#F1F5F9"/>
+    <!-- Left Sidebar -->
+    <rect width="250" height="900" fill="#0F172A"/>
+    <text x="24" y="42" fill="#38BDF8" font-family="Roboto, sans-serif" font-size="19" font-weight="bold">AquaLogix Web</text>
+    <text x="24" y="62" fill="#94A3B8" font-family="Roboto, sans-serif" font-size="11.5">Panel Administrador / Bodega</text>
+
+    <rect x="16" y="96" width="218" height="48" rx="8" fill="#0F172A"/>
+    <text x="32" y="125" fill="#CBD5E1" font-family="Roboto, sans-serif" font-size="13">1. Captura de Pedidos</text>
+    <rect x="16" y="154" width="218" height="48" rx="8" fill="#0F172A"/>
+    <text x="32" y="183" fill="#CBD5E1" font-family="Roboto, sans-serif" font-size="13">2. Zonificación de Rutas</text>
+    <rect x="16" y="212" width="218" height="48" rx="8" fill="#0F172A"/>
+    <text x="32" y="241" fill="#CBD5E1" font-family="Roboto, sans-serif" font-size="13">3. Cuentas de Envases</text>
+    <rect x="16" y="270" width="218" height="48" rx="8" fill="#1E3A8A"/>
+    <text x="32" y="299" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">4. Liquidación y Corte</text>
+
+    <!-- Top Bar -->
+    <rect x="250" width="1190" height="68" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="280" y="42" fill="#0F172A" font-family="Roboto, sans-serif" font-size="18" font-weight="bold">Auditoría y Corte Diario de Liquidación de Ruta (CU-11 • Regla RN-04 • P-08)</text>
+    <rect x="1130" y="16" width="280" height="36" rx="18" fill="#DBEAFE"/>
+    <text x="1270" y="39" fill="#1E40AF" font-family="Roboto, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">04 de Noviembre 2026 • Turno 1</text>
+
+    <!-- KPI Cards Row -->
+    <rect x="280" y="92" width="270" height="110" rx="12" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+    <text x="300" y="122" fill="#64748B" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">SALIDA BODEGA (C-01)</text>
+    <text x="300" y="160" fill="#0F172A" font-family="Roboto, sans-serif" font-size="26" font-weight="bold">45 Garrafones</text>
+    <text x="300" y="184" fill="#16A34A" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold">✓ 100% Justificados en retorno</text>
+
+    <rect x="570" y="92" width="270" height="110" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <text x="590" y="122" fill="#64748B" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">ENVASES VACÍOS + NUEVOS</text>
+    <text x="590" y="160" fill="#1E3A8A" font-family="Roboto, sans-serif" font-size="26" font-weight="bold">36 + 2 ($180)</text>
+    <text x="590" y="184" fill="#2563EB" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold">+ 7 Llenos sobrantes = 45 total</text>
+
+    <rect x="860" y="92" width="270" height="110" rx="12" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+    <text x="880" y="122" fill="#64748B" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">EFECTIVO A RECIBIR EN CAJA</text>
+    <text x="880" y="160" fill="#15803D" font-family="Roboto, sans-serif" font-size="26" font-weight="bold">$1,420.00</text>
+    <text x="880" y="184" fill="#16A34A" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold">$920 Ventas + $500 Fondo</text>
+
+    <rect x="1150" y="92" width="260" height="110" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+    <text x="1170" y="122" fill="#166534" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">DIFERENCIA / DESCUADRE</text>
+    <text x="1170" y="160" fill="#15803D" font-family="Roboto, sans-serif" font-size="26" font-weight="bold">$0.00 MXN</text>
+    <text x="1170" y="184" fill="#166534" font-family="Roboto, sans-serif" font-size="11.5" font-weight="bold">✓ 0 Envases faltantes</text>
+
+    <!-- Comparison Table -->
+    <rect x="280" y="224" width="1130" height="640" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="310" y="262" fill="#0F172A" font-family="Roboto, sans-serif" font-size="16" font-weight="bold">Conciliación de 3 Balances Homogéneos, Validación SPEI y Candado de Cierre (ERS v2.0 • RF-11 / RF-12)</text>
+
+    <!-- Table Header -->
+    <rect x="310" y="282" width="1070" height="44" rx="6" fill="#1E3A8A"/>
+    <text x="330" y="309" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">Concepto de Liquidación</text>
+    <text x="690" y="309" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">Reportado App SQLite</text>
+    <text x="920" y="309" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">Conteo Físico Bodega</text>
+    <text x="1180" y="309" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12.5" font-weight="bold">Estado de Cuadre</text>
+
+    <!-- Row 1 -->
+    <rect x="310" y="326" width="1070" height="54" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="330" y="358" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">1. Envases Vacíos Retornables de 19L (Limpiables y Aptos RN-01)</text>
+    <text x="690" y="358" fill="#334155" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">36 envases</text>
+    <rect x="920" y="336" width="140" height="34" rx="6" fill="#F8FAFC" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="990" y="358" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">36 recibidos</text>
+    <text x="1180" y="358" fill="#16A34A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">✓ Cuadre Exacto</text>
+
+    <!-- Row 2 -->
+    <rect x="310" y="380" width="1070" height="54" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="330" y="412" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">2. Cobro por Envases Dañados / Faltantes ($90.00 MXN c/u • RN-01)</text>
+    <text x="690" y="412" fill="#B45309" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">2 envases ($180.00)</text>
+    <rect x="920" y="390" width="140" height="34" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="990" y="412" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">$180.00 en caja</text>
+    <text x="1180" y="412" fill="#16A34A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">✓ Cuadre Exacto</text>
+
+    <!-- Row 3 -->
+    <rect x="310" y="434" width="1070" height="54" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="330" y="466" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">3. Garrafones Llenos Sellados Devueltos a Bodega (Cancelados / ausentes)</text>
+    <text x="690" y="466" fill="#334155" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">7 garrafones</text>
+    <rect x="920" y="444" width="140" height="34" rx="6" fill="#F8FAFC" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="990" y="466" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">7 reingresados</text>
+    <text x="1180" y="466" fill="#16A34A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">✓ Cuadre Exacto</text>
+
+    <!-- Row 4 -->
+    <rect x="310" y="488" width="1070" height="54" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="330" y="520" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">4. Comprobantes SPEI y Pagarés a Crédito Comercial (RN-03)</text>
+    <text x="690" y="520" fill="#2563EB" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">$120 SPEI + $100 Créd.</text>
+    <rect x="920" y="498" width="140" height="34" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="990" y="520" fill="#0F172A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Folios Validados</text>
+    <text x="1180" y="520" fill="#16A34A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">✓ Verificados</text>
+
+    <!-- Row 5 -->
+    <rect x="310" y="542" width="1070" height="58" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="330" y="576" fill="#14532D" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">5. EFECTIVO TOTAL ENTREGADO EN VENTANILLA DE ADMINISTRACIÓN</text>
+    <text x="690" y="576" fill="#15803D" font-family="Roboto, sans-serif" font-size="16" font-weight="bold">$1,420.00 MXN</text>
+    <rect x="920" y="554" width="140" height="36" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+    <text x="990" y="577" fill="#15803D" font-family="Roboto, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">$1,420.00</text>
+    <text x="1180" y="576" fill="#15803D" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">✓ SIN DIFERENCIAS</text>
+
+    <!-- Signatures & Close Turn Action -->
+    <rect x="310" y="630" width="510" height="90" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="330" y="658" fill="#475569" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">Conformidad Chofer Repartidor (P-CHO-01):</text>
+    <text x="330" y="684" fill="#16A34A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">✓ Firmado digitalmente vía App Móvil (16:46 hrs)</text>
+
+    <rect x="850" y="630" width="530" height="90" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="870" y="658" fill="#475569" font-family="Roboto, sans-serif" font-size="12" font-weight="bold">Conformidad Administrador / Encargado de Bodega (P-ADM-01):</text>
+    <text x="870" y="684" fill="#1E3A8A" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">Listo para cierre contable y liberación de turno</text>
+
+    <rect x="310" y="750" width="1070" height="68" rx="12" fill="#16A34A"/>
+    <text x="845" y="790" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="17" font-weight="bold" text-anchor="middle">✓ APROBAR LIQUIDACIÓN, CERRAR TURNO Y EMITIR HOJA DE CUADRE DIARIO (RN-04)</text>
+  </g>
+</svg></div>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.screen-view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

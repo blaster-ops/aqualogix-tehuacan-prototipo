@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaLogix Tehuacán — Prototipo Interactivo Funcional (v2.0 • P2-A4 / QA)</title>
+  <style>
+    :root {
+      --navy: #1E3A8A;
+      --royal: #2563EB;
+      --sky: #0EA5E9;
+      --soft-blue: #DBEAFE;
+      --dark: #0F172A;
+      --slate: #334155;
+      --muted: #64748B;
+      --bg: #F1F5F9;
+      --white: #FFFFFF;
+      --green: #16A34A;
+      --green-aa: #15803D;
+      --green-bg: #F0FDF4;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+    }
+    * { box-sizing: border-box; font-family: 'Roboto', system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; background: #0B1120; color: var(--dark);
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+
+    /* Barra Superior de Control */
+    .topbar {
+      background: #0F172A; border-bottom: 1px solid #1E293B; color: #F8FAFC;
+      padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+    }
+    .topbar h1 { margin: 0; font-size: 16px; color: #38BDF8; }
+    .topbar p { margin: 2px 0 0; font-size: 11.5px; color: #94A3B8; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-mode {
+      padding: 8px 12px; border-radius: 8px; border: 1px solid #334155;
+      background: #1E293B; color: #E2E8F0; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: 0.15s; min-height: 36px;
+    }
+    .btn-mode:hover { background: #334155; }
+    .btn-mode.active { background: var(--royal); border-color: #60A5FA; color: #FFF; }
+    .btn-mode:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid #38BDF8; outline-offset: 2px;
+    }
+    .net-toggle {
+      padding: 8px 12px; border-radius: 8px; border: none; font-size: 12px;
+      font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; min-height: 36px;
+    }
+    .net-online { background: var(--green-aa); color: #FFF; }
+    .net-offline { background: #F59E0B; color: #0F172A; }
+    .btn-reset {
+      padding: 8px 10px; border-radius: 8px; border: 1px solid #7F1D1D;
+      background: #450A0A; color: #FECACA; font-size: 11.5px; font-weight: 700; cursor: pointer; min-height: 36px;
+    }
+    .btn-reset:hover { background: #7F1D1D; }
+
+    /* Barra de Demostración Trazada */
+    .demo-bar {
+      background: #1E293B; border-bottom: 1px solid #334155; padding: 8px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11.5px; color: #CBD5E1;
+    }
+    .demo-bar-label { font-weight: 700; color: #FCD34D; margin-right: 4px; }
+    .btn-demo {
+      padding: 5px 10px; border-radius: 6px; border: 1px solid #3B82F6;
+      background: #0F172A; color: #93C5FD; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-demo:hover { background: #1D4ED8; color: #FFF; }
+    .persist-badge {
+      margin-left: auto; background: #064E3B; color: #A7F3D0; border: 1px solid #059669;
+      padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700;
+    }
+
+    /* Escenario Principal */
+    .stage {
+      flex: 1; display: flex; justify-content: center; align-items: flex-start;
+      padding: 20px 16px; gap: 20px; flex-wrap: wrap;
+    }
+
+    /* Marco de Teléfono Android */
+    .phone-frame {
+      width: 400px; min-height: 780px; background: var(--bg);
+      border-radius: 30px; border: 10px solid #1E293B;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5); overflow: hidden;
+      display: flex; flex-direction: column; position: relative;
+    }
+    .status-bar {
+      background: var(--dark); color: #FFF; padding: 8px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 600; gap: 6px;
+    }
+    .status-bar.offline-bar { background: #7C2D12; }
+    .pill {
+      padding: 3px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 700; display: inline-block;
+    }
+    .pill-green { background: var(--green-aa); color: #FFF; }
+    .pill-amber { background: #F59E0B; color: #0F172A; }
+    .pill-red { background: var(--red); color: #FFF; }
+    .pill-blue { background: var(--royal); color: #FFF; }
+
+    .offline-banner {
+      background: var(--amber-bg); border-bottom: 2px solid #F59E0B;
+      padding: 8px 14px; font-size: 11.5px; color: #78350F; font-weight: 700;
+      display: none;
+    }
+    .offline-banner.show { display: block; }
+    .sync-banner {
+      background: #EFF6FF; border-bottom: 2px solid var(--royal);
+      padding: 8px 14px; font-size: 11.5px; color: var(--navy); font-weight: 700;
+      display: none;
+    }
+    .sync-banner.show { display: block; }
+
+    .app-header {
+      background: var(--navy); color: #FFF; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .app-header .eyebrow { font-size: 10px; color: #93C5FD; font-weight: 700; letter-spacing: 0.4px; }
+    .app-header h2 { margin: 2px 0 0; font-size: 16px; }
+
+    .app-body {
+      flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card {
+      background: var(--white); border: 1px solid #CBD5E1; border-radius: 12px; padding: 11px;
+    }
+    .card-blue { border-color: var(--royal); background: #EFF6FF; }
+    .card-green { border-color: var(--green); background: var(--green-bg); }
+    .card-amber { border-color: var(--amber); background: var(--amber-bg); }
+    .card-red { border-color: var(--red); background: var(--red-bg); }
+
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .num-badge {
+      background: var(--navy); color: #FFF; font-size: 17px; font-weight: 700;
+      padding: 7px 12px; border-radius: 8px; min-width: 50px; text-align: center;
+    }
+    .num-badge-light { background: var(--bg); color: var(--dark); border: 1px solid #CBD5E1; }
+
+    /* Botones táctiles >= 48dp */
+    .btn-touch {
+      min-height: 48px; width: 100%; border-radius: 10px; border: none;
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 12px; transition: 0.15s;
+    }
+    .btn-primary { background: var(--royal); color: #FFF; }
+    .btn-primary:hover:not(:disabled) { background: #1D4ED8; }
+    .btn-success { background: var(--green-aa); color: #FFF; }
+    .btn-success:hover:not(:disabled) { background: #166534; }
+    .btn-danger { background: var(--red); color: #FFF; }
+    .btn-outline-danger { background: var(--red-bg); color: #991B1B; border: 1.5px solid var(--red); }
+    .btn-secondary { background: #E2E8F0; color: var(--dark); }
+    .btn-warning { background: #F59E0B; color: #0F172A; }
+    .btn-touch:disabled, button:disabled {
+      background: #CBD5E1 !important; color: #64748B !important; cursor: not-allowed !important; border-color: #CBD5E1 !important;
+    }
+
+    .btn-mini {
+      padding: 6px 9px; border-radius: 7px; border: 1px solid #94A3B8; background: #F8FAFC;
+      color: var(--dark); font-size: 11px; font-weight: 700; cursor: pointer; min-height: 32px;
+    }
+    .btn-mini.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+
+    input[type="text"], input[type="password"], input[type="number"], select {
+      width: 100%; min-height: 44px; padding: 7px 10px; border-radius: 8px;
+      border: 1.5px solid #94A3B8; font-size: 13.5px; color: var(--dark); background: #FFF;
+    }
+    label { display: block; font-size: 11.5px; font-weight: 700; color: var(--slate); margin-bottom: 3px; }
+
+    .alert-inline {
+      padding: 8px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 600;
+      margin-top: 4px; line-height: 1.35;
+    }
+    .alert-err { background: var(--red-bg); color: #991B1B; border: 1px solid var(--red); }
+    .alert-ok { background: var(--green-bg); color: #166534; border: 1px solid var(--green); }
+    .alert-warn { background: var(--amber-bg); color: #78350F; border: 1px solid var(--amber); }
+
+    /* Opciones de Inspección RN-01 */
+    .opt-card {
+      width: 100%; text-align: left; font-family: inherit;
+      border: 2px solid #CBD5E1; border-radius: 12px; padding: 10px;
+      background: #FFF; cursor: pointer; display: flex; gap: 10px; align-items: flex-start;
+      min-height: 52px; transition: 0.15s;
+    }
+    .opt-card.selected-green { border-color: var(--green); background: var(--green-bg); }
+    .opt-card.selected-amber { border-color: var(--amber); background: var(--amber-bg); }
+    .opt-card.selected-red { border-color: var(--red); background: var(--red-bg); }
+    .icon-circle {
+      width: 28px; height: 28px; border-radius: 50%; display: flex;
+      align-items: center; justify-content: center; font-weight: 900; color: #FFF; flex-shrink: 0;
+    }
+
+    /* Canvas Firma */
+    .sig-wrap {
+      border: 1.5px dashed #64748B; border-radius: 10px; background: #FFF;
+      position: relative; overflow: hidden;
+    }
+    .btn-clear-sig {
+      position: absolute; top: 6px; right: 6px; padding: 4px 8px;
+      border-radius: 6px; border: 1px solid #94A3B8; background: #F1F5F9;
+      color: var(--dark); font-size: 10.5px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Modal Defensivo */
+    .modal-backdrop {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.8);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #FFF; border-radius: 14px; padding: 16px; width: 100%;
+      border-top: 5px solid var(--red); display: flex; flex-direction: column; gap: 9px;
+    }
+
+    /* Consola Web de Planta */
+    .web-frame {
+      width: 100%; max-width: 1180px; background: var(--bg); border-radius: 14px;
+      border: 1px solid #334155; overflow: hidden; box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+      display: none; flex-direction: column;
+    }
+    .web-frame.active { display: flex; }
+    .phone-wrapper { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 1180px; }
+    .phone-wrapper.hidden { display: none; }
+
+    .web-nav {
+      background: var(--navy); color: #FFF; padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .web-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .web-tab {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid #3B82F6;
+      background: transparent; color: #DBEAFE; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .web-tab.active { background: #FFF; color: var(--navy); }
+    .web-content { padding: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 860px) { .web-content { grid-template-columns: 1fr; } }
+
+    /* Zebra stripe sin bordes verticales */
+    table.zebra { width: 100%; border-collapse: collapse; background: #FFF; border-radius: 8px; overflow: hidden; }
+    table.zebra th {
+      background: var(--navy); color: #FFF; text-align: left; padding: 8px 10px; font-size: 11.5px;
+    }
+    table.zebra td { padding: 7px 10px; font-size: 12px; border-bottom: 1px solid #E2E8F0; border-left: none; border-right: none; }
+    table.zebra tr:nth-child(even) td { background: #F8FAFC; }
+
+    /* Panel Inspector / Guía Lateral */
+    .side-col { display: flex; flex-direction: column; gap: 14px; width: 420px; max-width: 100%; }
+    .guide-panel {
+      background: #1E293B; color: #E2E8F0; border-radius: 16px;
+      padding: 14px; border: 1px solid #334155; font-size: 12px;
+    }
+    .guide-panel h3 { margin: 0 0 8px; color: #38BDF8; font-size: 13.5px; }
+    .guide-step {
+      background: #0F172A; border-radius: 8px; padding: 9px; margin-bottom: 7px;
+      border-left: 3px solid var(--royal); line-height: 1.35;
+    }
+    .guide-step strong { color: #FCD34D; display: block; margin-bottom: 2px; }
+    .kbd {
+      background: #334155; padding: 1px 5px; border-radius: 4px; font-family: monospace; font-size: 10.5px; color: #FFF;
+    }
+    .outbox-item {
+      background: #0F172A; border: 1px solid #334155; border-radius: 8px; padding: 8px;
+      margin-bottom: 6px; font-size: 11px;
+    }
+
+    /* Responsividad Android física */
+    @media (max-width: 520px) {
+      .stage { padding: 0; gap: 10px; }
+      .phone-frame {
+        width: 100%; min-height: 100vh; border: none; border-radius: 0; box-shadow: none;
+      }
+      .topbar, .demo-bar { padding: 10px 12px; }
+      .side-col { padding: 0 10px 20px; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR DE CONTROL -->
+  <div class="topbar">
+    <div>
+      <h1>AquaLogix Tehuacán — Prototipo Interactivo Funcional (v2.0 • P2-A4 / QA)</h1>
+      <p>ERS v2.0: Pago mixto + RN-01 contado + SPEI pendiente • Persistencia real IndexedDB/UUID • 3 Balances homogéneos con bloqueo de cierre</p>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn-mode active" id="btnModeMobile" onclick="switchPlatform('mobile')">📱 App Móvil Chofer (P-01 a P-05)</button>
+      <button type="button" class="btn-mode" id="btnModeWeb" onclick="switchPlatform('web')">🖥️ Consola Web Planta (P-06 y P-07)</button>
+      <button type="button" class="net-toggle net-online" id="btnNet" onclick="toggleNetwork()">📶 Red: ONLINE 4G</button>
+      <button type="button" class="btn-reset" onclick="resetFactoryDemo()">🗑 Reset Fábrica (Limpiar BD)</button>
+    </div>
+  </div>
+
+  <!-- BARRA DE ESCENARIOS DE DEMOSTRACIÓN TRAZADA -->
+  <div class="demo-bar">
+    <span class="demo-bar-label">🎯 Escenarios Bloqueantes (Revisión):</span>
+    <button type="button" class="btn-demo" onclick="launchScenario('mixto')">1. Cobro Mixto + SPEI Pendiente (P-04)</button>
+    <button type="button" class="btn-demo" onclick="launchScenario('offline')">2. Entrega Sin Red + Prueba F5 + UUID (P-02)</button>
+    <button type="button" class="btn-demo" onclick="launchScenario('bloqueo')">3. Cierre Bloqueado → Validar → Cerrar (P-07)</button>
+    <span class="persist-badge" id="persistBadge">💾 Persistencia real: IndexedDB + localStorage (RPO=0)</span>
+  </div>
+
+  <!-- ESCENARIO PRINCIPAL -->
+  <div class="stage">
+
+    <!-- ==================== PLATAFORMA MÓVIL ==================== -->
+    <div class="phone-wrapper" id="mobileWrapper">
+      <div class="phone-frame">
+        <div class="status-bar" id="phoneStatusBar">
+          <span id="phoneClock">11:15 AM • Tehuacán</span>
+          <span class="pill pill-green" id="phoneNetPill">ONLINE 4G</span>
+        </div>
+
+        <div class="offline-banner" id="offlineBanner">
+          ⚡ MODO OFFLINE ACTIVO (CU-09 / RF-10 • Persistencia IndexedDB)<br/>
+          <span id="offlineCountText">0 eventos PENDIENTE_ACK en outbox local</span>
+        </div>
+
+        <div class="sync-banner" id="syncBanner">
+          <span id="syncText">Estado de sincronización UUID...</span>
+        </div>
+
+        <div class="app-header">
+          <div>
+            <div class="eyebrow" id="mobEyebrow">AQUALOGIX MÓVIL • RF-07 / P-01</div>
+            <h2 id="mobTitle">1. Hoja de Carga Matutina</h2>
+          </div>
+          <span class="pill pill-blue" id="mobRouteStateBadge">RUTA ABIERTA</span>
+        </div>
+
+        <div class="app-body" id="mobBody"></div>
+
+        <!-- Modal Defensivo de Doble Toque (HU-01) -->
+        <div class="modal-backdrop" id="cancelModal" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+          <div class="modal-box">
+            <div id="cancelModalTitle" style="font-weight:800; color:var(--red); font-size:14.5px;">⚠️ ¿Desea cancelar el pedido por negativa de envase?</div>
+            <p style="margin:0; font-size:12px; color:var(--slate); line-height:1.35;">
+              Regla RN-01: Si el cliente no cubre de contado los <b>$90.00 MXN</b> de reposición por envase roto/ausente, la entrega se cancela completa sin entregar producto ni generar deuda de envase. (Esc para regresar).
+            </p>
+            <button type="button" class="btn-touch btn-danger" onclick="confirmCancelOrder()">Confirmar Cancelación (RN-01)</button>
+            <button type="button" class="btn-touch btn-primary" id="btnModalRetry" onclick="closeCancelModal(true)">Reintentar Cobro ($90)</button>
+            <button type="button" class="btn-touch btn-secondary" onclick="closeCancelModal(false)">Regresar a Inspección</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: INSPECTOR OUTBOX + GUÍA -->
+      <div class="side-col">
+        <!-- Inspector real de Cola Outbox UUID y Servidor Central -->
+        <div class="guide-panel" id="outboxInspectorPanel">
+          <h3>🔍 Inspector SQLite Outbox (UUID) &amp; Servidor Central (CU-09 / RF-10)</h3>
+          <div style="font-size:11px; color:#94A3B8; margin-bottom:8px;">
+            Las entregas y eventos se guardan en <b>IndexedDB + localStorage</b>. Recargue la página (<span class="kbd">F5</span>) para comprobar que no se pierden.
+          </div>
+          <label style="display:flex; align-items:center; gap:7px; color:#FDE68A; font-size:11.5px; margin-bottom:8px; cursor:pointer;">
+            <input type="checkbox" id="chkSimTimeout" style="width:auto; min-height:auto;" onchange="toggleSimulateTimeout(this.checked)" />
+            ⏱ Simular timeout / falla de red (servidor no devuelve ACK)
+          </label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button type="button" class="btn-mode" style="flex:1; font-size:11px; padding:6px 8px;" id="btnSendBatch" onclick="syncOutboxBatch(false)">📤 Sincronizar pendientes</button>
+            <button type="button" class="btn-mode" style="flex:1; font-size:11px; padding:6px 8px; border-color:#F59E0B; color:#FDE68A;" id="btnResendLast" onclick="syncOutboxBatch(true)">↻ Reenviar UUID (Anti-duplicado)</button>
+          </div>
+          <div id="syncInspectorLog" style="background:#0F172A; border:1px solid #334155; border-radius:8px; padding:7px; font-size:11px; color:#A7F3D0; margin-bottom:8px;">
+            Servidor central en espera. UUIDs deduplicados: 1.
+          </div>
+          <div id="outboxList" style="max-height:240px; overflow-y:auto;"></div>
+        </div>
+
+        <div class="guide-panel">
+          <h3>🧪 Guía de Verificación Punta a Punta (v2.0)</h3>
+          <div class="guide-step">
+            <strong>1. Cobro Mixto + SPEI Pendiente (P-04 / RF-09):</strong>
+            En parada #15 (Comercial, 3 aguas = $60) con 1 envase roto (+$90 = $150): intenta poner $150 en Crédito → el sistema bloquea porque los $90 de envase van <b>de contado</b>. Usa <b>$60 Crédito (7d) + $90 SPEI (folio 8492) + Firma</b>. El SPEI queda como <b>PENDIENTE DE VALIDACIÓN</b>.
+          </div>
+          <div class="guide-step">
+            <strong>2. Entrega Offline + Reinicio F5 + Deduplicación (P-02 / RF-10):</strong>
+            Cambia arriba a <b>SIN SEÑAL</b>, confirma una entrega, verifica el UUID en <b>PENDIENTE_ACK</b> y <b>pulsa F5</b>. La entrega y la cola permanecen tras recargar. Al volver ONLINE, pulsa <b>Reenviar UUID</b> → 0 movimientos duplicados.
+          </div>
+          <div class="guide-step">
+            <strong>3. Bloqueo Real de Cierre + 3 Balances (P-05 / P-07 / RN-04):</strong>
+            Entra a <b>Consola Web → P-07</b>. Mientras falte validar el SPEI, haya evento sin ACK o descuadre físico, el botón de cierre está <b>bloqueado</b> y muestra las causas exactas. Valida SPEI, cuadra conteo y cierra ruta.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PLATAFORMA WEB PLANTA ==================== -->
+    <div class="web-frame" id="webFrame">
+      <div class="web-nav">
+        <div>
+          <div style="font-size:11px; color:#93C5FD; font-weight:700;">AQUALOGIX PLANTA TEHUACÁN • CONSOLA ADMINISTRATIVA</div>
+          <div style="font-size:15.5px; font-weight:800;" id="webHeaderTitle">6. Consola de Recepción Multicanal (RF-04 / P-06)</div>
+        </div>
+        <div class="web-tabs">
+          <button type="button" class="web-tab active" id="tabWebP06" onclick="switchWebTab('p06')">📞 P-06: Recepción Pedidos (&lt;15s)</button>
+          <button type="button" class="web-tab" id="tabWebP07" onclick="switchWebTab('p07')">📊 P-07: Auditoría 3 Balances y Corte RN-04</button>
+        </div>
+      </div>
+
+      <!-- P-06: RECEPCIÓN WEB -->
+      <div class="web-content" id="webP06">
+        <div class="card">
+          <h3 style="margin:0 0 8px; color:var(--navy); font-size:15px;">Registro Rápido por Teclado (&lt; 15s • CP-14 / RF-04)</h3>
+          <p style="margin:0 0 10px; font-size:11.5px; color:var(--muted);">
+            Cliente frecuente se autocompleta al teclear los 10 dígitos. <span class="kbd">Enter</span> avanza/guarda • <span class="kbd">Alt+G</span> guarda al instante.
+          </p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+            <button type="button" class="btn-mini" onclick="fillWebDemo('2381000000')">Padrón: Familia Morales (2381000000)</button>
+            <button type="button" class="btn-mini" onclick="fillWebDemo('2381234567')">Comercial: La Lonja (2381234567)</button>
+            <button type="button" class="btn-mini" style="border-color:var(--red); color:#991B1B;" onclick="fillWebDemo('2381999999')">Moroso RN-06 (2381999999)</button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <div>
+              <label for="wTel">Teléfono (10 dígitos — Inicia timer CP-14 al teclear)</label>
+              <input type="text" id="wTel" inputmode="numeric" maxlength="10" placeholder="Ej. 2381000000" oninput="onWebTelInput()" onkeydown="handleWebTelEnter(event)" />
+            </div>
+            <div id="wStatusBox" aria-live="polite"></div>
+            <div>
+              <label for="wNombre">Nombre del Cliente</label>
+              <input type="text" id="wNombre" placeholder="Ej. Familia Morales" onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('wColonia').focus(); }" />
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+              <div>
+                <label for="wColonia">Colonia / Ruta Asignada (RF-06)</label>
+                <select id="wColonia" onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('wCant').focus(); }">
+                  <option value="Centro">Centro (Camioneta C-01)</option>
+                  <option value="Sta. María Coapan">Sta. María Coapan (C-01)</option>
+                  <option value="San Nicolás Tetitzintla">San Nicolás Tetitzintla (C-02)</option>
+                </select>
+              </div>
+              <div>
+                <label for="wCant">Garrafones 19L (Mín. 2 RN-02 o 1 Centro)</label>
+                <input type="number" id="wCant" min="1" max="50" value="3" oninput="validateOrderWeb()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); saveWebOrder(); }" />
+              </div>
+            </div>
+            <div id="wQtyWarn" aria-live="polite"></div>
+            <button type="button" class="btn-touch btn-primary" id="btnSaveWebOrder" onclick="saveWebOrder()">
+              ✓ GUARDAR Y ASIGNAR A CAMIONETA (Alt+G)
+            </button>
+            <div id="wSaveFeedback" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px; color:var(--navy); font-size:15px;">Cola de Pedidos en Ruta C-01 (Sincronizada en Persistencia)</h3>
+          <div id="webOrderList" style="display:flex; flex-direction:column; gap:8px; max-height:440px; overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- P-07: CORTE DE CAJA CON 3 BALANCES HOMOGÉNEOS Y BLOQUEO REAL -->
+      <div class="web-content" id="webP07" style="display:none; grid-template-columns: 1fr;">
+        <div id="webP07Body" style="display:flex; flex-direction:column; gap:14px;"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ==================== PERSISTENCIA REAL (IndexedDB + localStorage) ====================
+    const STORAGE_KEY = 'aqualogix_v2_state';
+    const IDB_NAME = 'aqualogix_v2_db';
+    const IDB_STORE = 'appState';
+
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function writeIDB(snapshot) {
+      try {
+        const db = await openIDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(snapshot, 'current');
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+      } catch (e) {
+        // Fallback silencioso a localStorage si el entorno restringe IndexedDB
+      }
+    }
+
+    async function readIDB() {
+      try {
+        const db = await openIDB();
+        const val = await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get('current');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+        db.close();
+        return val;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function clearStorage() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      try {
+        const db = await openIDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete('current');
+          tx.oncomplete = resolve;
+          tx.onerror = resolve;
+        });
+        db.close();
+      } catch (e) {}
+    }
+
+    function generateUUID() {
+      if (window.crypto && typeof crypto.randomUUID === 'function') {
+        return crypto.randomUUID();
+      }
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+        const r = Math.random() * 16 | 0;
+        const v = c === 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
+
+    function hashPayload(obj) {
+      const s = JSON.stringify(obj);
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'h-' + (h >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function fmtMXN(cents) {
+      const sign = cents < 0 ? '-' : '';
+      return sign + '$' + (Math.abs(cents) / 100).toFixed(2);
+    }
+
+    function initialState() {
+      return {
+        version: '2.0',
+        platform: 'mobile',
+        mobScreen: 'p01',
+        webTab: 'p06',
+        isOnline: true,
+        simulateTimeout: false,
+        pinInput: '',
+        pinError: '',
+        cargaInicial: { llenos: 45, nuevos: 5, hielos: 12, morrallaCents: 50000 },
+        orders: [
+          {
+            id: 14,
+            cliente: 'Abarrotes "La Guadalupana"',
+            dir: 'Calle Hidalgo #42, Coapan',
+            tipo: 'Habitacional',
+            creditLimitCents: 0,
+            creditUsedCents: 0,
+            cant: 4,
+            estado: 'entregado',
+            pagos: {
+              efectivoCents: 8000,
+              efectivoRecibidoCents: 10000,
+              speiCents: 0,
+              speiFolio: '',
+              speiStatus: null,
+              creditoCents: 0,
+              creditoPlazoDias: 0
+            },
+            montoCents: 8000,
+            envasesRotos: 0,
+            vaciosAptos: 4,
+            uuid: 'evt-0014-init'
+          },
+          {
+            id: 15,
+            cliente: 'Restaurante "El Sabor de Tehuacán"',
+            dir: 'Av. Reforma Sur #312',
+            tipo: 'Comercial (RN-03)',
+            creditLimitCents: 50000,
+            creditUsedCents: 10000,
+            cant: 3,
+            estado: 'pendiente',
+            pagos: null,
+            montoCents: 0,
+            envasesRotos: 0,
+            vaciosAptos: 0,
+            uuid: null
+          },
+          {
+            id: 16,
+            cliente: 'Familia Martínez',
+            dir: 'Privada 5 de Mayo #18',
+            tipo: 'Habitacional',
+            creditLimitCents: 0,
+            creditUsedCents: 0,
+            cant: 2,
+            estado: 'pendiente',
+            pagos: null,
+            montoCents: 0,
+            envasesRotos: 0,
+            vaciosAptos: 0,
+            uuid: null
+          }
+        ],
+        activeOrderId: 15,
+        // Inspección P-03
+        inspOption: 'apto',
+        damagedQty: 1,
+        // Cobro P-04 (pesos strings para inputs limpios)
+        payCashStr: '0',
+        paySpeiStr: '0',
+        payCreditStr: '0',
+        cashTenderedStr: '0',
+        speiFolio: '',
+        creditDays: 7,
+        hasSignature: false,
+        signatureDataUrl: '',
+        // Outbox & Servidor Idempotente (RF-10)
+        outboxEvents: [
+          {
+            uuid: 'evt-0014-init',
+            orderId: 14,
+            tipo: 'ENTREGA',
+            resumen: '#14 La Guadalupana • 4 aguas • Efectivo $80.00',
+            payloadHash: 'h-init0014',
+            createdAtUTC: '2026-12-04T14:10:00.000Z',
+            syncStatus: 'ACK_CONFIRMADO',
+            attempts: 1
+          }
+        ],
+        serverProcessedUUIDs: {
+          'evt-0014-init': {
+            uuid: 'evt-0014-init',
+            orderId: 14,
+            appliedAtUTC: '2026-12-04T14:10:02.000Z',
+            dedupHits: 0
+          }
+        },
+        lastSyncNote: 'Servidor listo. UUIDs confirmados sin duplicados: 1.',
+        // Conteo físico de bodega (P-07) -> null significa "sincronizado al valor inicial o editado explícitamente"
+        bodegaFisico: {
+          llenosRecibidos: 41,
+          vaciosAptosRecibidos: 4,
+          efectivoRecibidoStr: '80.00',
+          autoSyncWithRoute: true
+        },
+        // Ajustes RF-12 / Expedientes CU-12
+        adjustments: [], // { id, alcance: 'producto'|'envases'|'dinero', tipo: 'MERMA_AUTORIZADA'|'ERROR_CAPTURA'|'EN_INVESTIGACION', cantidadTexto, deltaUnidades, deltaCents, motivo, actor, ts }
+        // Conformidades y cierre RN-04
+        preLiquidacionEnviada: false,
+        chkChofer: false,
+        chkAdmin: false,
+        routeClosed: false,
+        closeFolio: '',
+        closeTimestamp: '',
+        auditLog: [
+          { ts: '2026-12-04T13:30:00Z', actor: 'P-CHO-01', accion: 'CARGA_SALIDA', detalle: '45 garrafones llenos, 5 envases nuevos, $500.00 fondo.' }
+        ]
+      };
+    }
+
+    let state = initialState();
+
+    // Padrón de clientes frecuentes para captura < 15s (CP-14)
+    const WEB_DIRECTORY = {
+      '2381000000': { nombre: 'Familia Morales', colonia: 'Sta. María Coapan', tipo: 'Habitacional', moroso: false },
+      '2381234567': { nombre: 'Restaurante La Lonja', colonia: 'Centro', tipo: 'Comercial (RN-03)', moroso: false },
+      '2381999999': { nombre: 'Taquería Los Arcos (Moroso)', colonia: 'Centro', tipo: 'Comercial (RN-03)', moroso: true }
+    };
+    let webTimerStartMs = null;
+
+    function saveState() {
+      // No guardar dataUrl enorme si no hace falta; conservar copia ligera y persistente
+      const copy = JSON.parse(JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(copy));
+      } catch (e) {}
+      writeIDB(copy);
+      updatePersistBadge();
+    }
+
+    function updatePersistBadge() {
+      const el = document.getElementById('persistBadge');
+      if (!el) return;
+      const pend = state.outboxEvents.filter(e => e.syncStatus !== 'ACK_CONFIRMADO').length;
+      const delivered = state.orders.filter(o => o.estado === 'entregado').length;
+      el.textContent = `💾 IndexedDB + localStorage activo • Entregas: ${delivered} • Pendientes ACK: ${pend}`;
+    }
+
+    async function loadPersistedState() {
+      let loaded = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) loaded = JSON.parse(raw);
+      } catch (e) {}
+      if (!loaded) {
+        const idbVal = await readIDB();
+        if (idbVal && idbVal.version === '2.0') loaded = idbVal;
+      }
+      if (loaded && loaded.version === '2.0') {
+        state = loaded;
+      } else {
+        state = initialState();
+        saveState();
+      }
+      syncUIAll();
+    }
+
+    function resetFactoryDemo() {
+      clearStorage().then(() => {
+        state = initialState();
+        saveState();
+        syncUIAll();
+      });
+    }
+
+    // ==================== CÁLCULO DE 3 BALANCES HOMOGÉNEOS (ERS v2.0 D-02) ====================
+    function computeBalances() {
+      const delivered = state.orders.filter(o => o.estado === 'entregado');
+      const pendingOrders = state.orders.filter(o => o.estado === 'pendiente' || o.estado === 'ausente');
+
+      const totalDeliveredUnits = delivered.reduce((s, o) => s + o.cant, 0);
+      const totalEnvSoldUnits = delivered.reduce((s, o) => s + (o.envasesRotos || 0), 0);
+      const expectedVaciosAptos = delivered.reduce((s, o) => s + (o.vaciosAptos != null ? o.vaciosAptos : (o.cant - (o.envasesRotos || 0))), 0);
+      const expectedLlenosReturn = Math.max(0, state.cargaInicial.llenos - totalDeliveredUnits);
+
+      // Totales monetarios en centavos
+      const expectedCashCents = delivered.reduce((s, o) => s + (o.pagos ? o.pagos.efectivoCents : o.montoCents), 0);
+      const totalSpeiCents = delivered.reduce((s, o) => s + (o.pagos ? o.pagos.speiCents : 0), 0);
+      const speiValidadoCents = delivered.reduce((s, o) => s + (o.pagos && o.pagos.speiCents > 0 && o.pagos.speiStatus === 'VALIDADA' ? o.pagos.speiCents : 0), 0);
+      const speiPendienteCents = delivered.reduce((s, o) => s + (o.pagos && o.pagos.speiCents > 0 && o.pagos.speiStatus !== 'VALIDADA' ? o.pagos.speiCents : 0), 0);
+      const speiOrders = delivered.filter(o => o.pagos && o.pagos.speiCents > 0);
+      const speiPendingOrders = speiOrders.filter(o => o.pagos.speiStatus !== 'VALIDADA');
+      const totalCreditCents = delivered.reduce((s, o) => s + (o.pagos ? o.pagos.creditoCents : 0), 0);
+      const totalSalesCents = expectedCashCents + totalSpeiCents + totalCreditCents;
+
+      // Sincronizar conteo físico automático si no ha sido manipulado manualmente para simular descuadre
+      if (state.bodegaFisico.autoSyncWithRoute) {
+        state.bodegaFisico.llenosRecibidos = expectedLlenosReturn;
+        state.bodegaFisico.vaciosAptosRecibidos = expectedVaciosAptos;
+        state.bodegaFisico.efectivoRecibidoStr = (expectedCashCents / 100).toFixed(2);
+      }
+
+      const adjProd = state.adjustments
+        .filter(a => a.alcance === 'producto' && a.tipo !== 'EN_INVESTIGACION')
+        .reduce((s, a) => s + (a.deltaUnidades || 0), 0);
+      const adjEnv = state.adjustments
+        .filter(a => a.alcance === 'envases' && a.tipo !== 'EN_INVESTIGACION')
+        .reduce((s, a) => s + (a.deltaUnidades || 0), 0);
+      const adjDineroCents = state.adjustments
+        .filter(a => a.alcance === 'dinero' && a.tipo !== 'EN_INVESTIGACION')
+        .reduce((s, a) => s + (a.deltaCents || 0), 0);
+
+      const llenosFisicos = parseInt(state.bodegaFisico.llenosRecibidos || '0', 10) || 0;
+      const vaciosFisicos = parseInt(state.bodegaFisico.vaciosAptosRecibidos || '0', 10) || 0;
+      const efectivoFisicoCents = Math.round((parseFloat(state.bodegaFisico.efectivoRecibidoStr || '0') || 0) * 100);
+
+      // 1. Balance Producto (u): Carga (45) = Entregados + Llenos Devueltos + Mermas/Ajustes Producto
+      const diffProducto = (totalDeliveredUnits + llenosFisicos + adjProd) - state.cargaInicial.llenos;
+      // 2. Balance Custodia Envases (u): Cargados (45) = Vacíos Aptos + Llenos Devueltos + Envases Vendidos ($90) + Ajustes Envases
+      const diffEnvases = (vaciosFisicos + llenosFisicos + totalEnvSoldUnits + adjEnv) - state.cargaInicial.llenos;
+      // 3. Balance Dinero (MXN): Efectivo Contado + Ajustes Dinero - Efectivo Esperado
+      const diffDineroCents = (efectivoFisicoCents + adjDineroCents) - expectedCashCents;
+
+      const unsyncedEvents = state.outboxEvents.filter(e => e.syncStatus !== 'ACK_CONFIRMADO');
+      const openInvestigations = state.adjustments.filter(a => a.tipo === 'EN_INVESTIGACION');
+
+      const blockers = [];
+      if (pendingOrders.length > 0) {
+        blockers.push(`Pedidos de la ruta sin concluir (${pendingOrders.map(o => '#' + o.id + ' ' + o.estado).join(', ')}).`);
+      }
+      if (unsyncedEvents.length > 0) {
+        blockers.push(`${unsyncedEvents.length} evento(s) offline en outbox en estado PENDIENTE_ACK (RF-10 / CU-11).`);
+      }
+      if (speiPendingOrders.length > 0) {
+        blockers.push(`${speiPendingOrders.length} transferencia(s) SPEI en estado PENDIENTE_VALIDACION (${fmtMXN(speiPendienteCents)}).`);
+      }
+      if (diffProducto !== 0) {
+        blockers.push(`Balance 1 (Producto) descuadrado por ${diffProducto > 0 ? '+' : ''}${diffProducto} garrafón(es).`);
+      }
+      if (diffEnvases !== 0) {
+        blockers.push(`Balance 2 (Custodia de Envases) descuadrado por ${diffEnvases > 0 ? '+' : ''}${diffEnvases} envase(s).`);
+      }
+      if (diffDineroCents !== 0) {
+        blockers.push(`Balance 3 (Dinero MXN) con diferencia de caja de ${fmtMXN(diffDineroCents)}.`);
+      }
+      if (openInvestigations.length > 0) {
+        blockers.push(`${openInvestigations.length} discrepancia(s) abierta(s) "En investigación" (RF-12 / CU-12).`);
+      }
+      if (!state.chkChofer) blockers.push('Falta marca de conformidad del Chofer (P-CHO-01).');
+      if (!state.chkAdmin) blockers.push('Falta marca de conformidad del Administrador (P-ADM-01).');
+
+      return {
+        delivered, pendingOrders, totalDeliveredUnits, totalEnvSoldUnits,
+        expectedVaciosAptos, expectedLlenosReturn,
+        expectedCashCents, totalSpeiCents, speiValidadoCents, speiPendienteCents,
+        speiOrders, speiPendingOrders, totalCreditCents, totalSalesCents,
+        llenosFisicos, vaciosFisicos, efectivoFisicoCents,
+        adjProd, adjEnv, adjDineroCents,
+        diffProducto, diffEnvases, diffDineroCents,
+        unsyncedEvents, openInvestigations, blockers
+      };
+    }
+
+    // ==================== NAVEGACIÓN, RED Y OUTBOX (CU-09) ====================
+    function syncUIAll() {
+      document.getElementById('btnModeMobile').classList.toggle('active', state.platform === 'mobile');
+      document.getElementById('btnModeWeb').classList.toggle('active', state.platform === 'web');
+      document.getElementById('mobileWrapper').classList.toggle('hidden', state.platform !== 'mobile');
+      document.getElementById('webFrame').classList.toggle('active', state.platform === 'web');
+
+      const btnNet = document.getElementById('btnNet');
+      const bar = document.getElementById('phoneStatusBar');
+      const pill = document.getElementById('phoneNetPill');
+      const offBan = document.getElementById('offlineBanner');
+
+      if (state.isOnline) {
+        btnNet.className = 'net-toggle net-online';
+        btnNet.textContent = '📶 Red: ONLINE 4G';
+        bar.classList.remove('offline-bar');
+        pill.className = 'pill pill-green';
+        pill.textContent = state.simulateTimeout ? 'ONLINE (TIMEOUT ACTIVO)' : 'ONLINE 4G';
+        offBan.classList.remove('show');
+      } else {
+        btnNet.className = 'net-toggle net-offline';
+        btnNet.textContent = '⚡ Red: SIN SEÑAL (IndexedDB)';
+        bar.classList.add('offline-bar');
+        pill.className = 'pill pill-amber';
+        pill.textContent = '⚡ SIN RED • SQLITE';
+        offBan.classList.add('show');
+      }
+
+      const routeBadge = document.getElementById('mobRouteStateBadge');
+      if (routeBadge) {
+        routeBadge.className = state.routeClosed ? 'pill pill-green' : 'pill pill-blue';
+        routeBadge.textContent = state.routeClosed ? 'CERRADA (' + state.closeFolio + ')' : 'RUTA ABIERTA';
+      }
+
+      const chkSim = document.getElementById('chkSimTimeout');
+      if (chkSim) chkSim.checked = !!state.simulateTimeout;
+
+      updateOfflineBannerText();
+      updatePersistBadge();
+      renderMobile();
+      renderOutboxInspector();
+      if (state.platform === 'web') renderWeb();
+    }
+
+    function switchPlatform(p) {
+      state.platform = p;
+      saveState();
+      syncUIAll();
+    }
+
+    function toggleNetwork() {
+      state.isOnline = !state.isOnline;
+      if (state.isOnline && !state.simulateTimeout) {
+        const pending = state.outboxEvents.filter(e => e.syncStatus !== 'ACK_CONFIRMADO');
+        if (pending.length > 0) {
+          syncOutboxBatch(false);
+          return;
+        }
+      }
+      saveState();
+      syncUIAll();
+    }
+
+    function toggleSimulateTimeout(checked) {
+      state.simulateTimeout = checked;
+      if (checked) {
+        state.lastSyncNote = '⏱ Simulación de timeout activa: los envíos NO recibirán ACK y permanecerán PENDIENTE_ACK.';
+      } else {
+        state.lastSyncNote = 'Red normal habilitada para emitir ACK tras COMMIT en servidor.';
+      }
+      saveState();
+      syncUIAll();
+    }
+
+    function enqueueOutboxEvent(orderId, tipo, resumen, payloadObj) {
+      const evt = {
+        uuid: generateUUID(),
+        orderId,
+        tipo,
+        resumen,
+        payloadHash: hashPayload(payloadObj),
+        createdAtUTC: new Date().toISOString(),
+        syncStatus: 'PENDIENTE_ACK',
+        attempts: 0
+      };
+      state.outboxEvents.unshift(evt);
+      return evt;
+    }
+
+    function syncOutboxBatch(forceResendLast) {
+      const syncBan = document.getElementById('syncBanner');
+      if (!state.isOnline) {
+        state.lastSyncNote = '⚡ Sin señal 4G: envío pospuesto. Todos los eventos siguen seguros en IndexedDB/localStorage.';
+        saveState();
+        syncUIAll();
+        return;
+      }
+      if (state.simulateTimeout) {
+        const targets = state.outboxEvents.filter(e => e.syncStatus !== 'ACK_CONFIRMADO');
+        targets.forEach(e => { e.attempts += 1; });
+        state.lastSyncNote = `⏱ Timeout HTTP (sin ACK): ${targets.length} evento(s) conservados en PENDIENTE_ACK sin pérdida de datos.`;
+        if (syncBan) {
+          syncBan.classList.add('show');
+          document.getElementById('syncText').textContent = state.lastSyncNote;
+        }
+        saveState();
+        syncUIAll();
+        return;
+      }
+
+      let targets = state.outboxEvents.filter(e => e.syncStatus !== 'ACK_CONFIRMADO');
+      if (targets.length === 0 && forceResendLast && state.outboxEvents.length > 0) {
+        targets = [state.outboxEvents[0]];
+      }
+      if (targets.length === 0) {
+        state.lastSyncNote = '✓ No hay eventos pendientes. Base central al día (0 duplicados).';
+        saveState();
+        syncUIAll();
+        return;
+      }
+
+      let newlyApplied = 0;
+      let deduplicated = 0;
+
+      targets.forEach(evt => {
+        evt.attempts += 1;
+        if (state.serverProcessedUUIDs[evt.uuid]) {
+          state.serverProcessedUUIDs[evt.uuid].dedupHits += 1;
+          deduplicated += 1;
+        } else {
+          state.serverProcessedUUIDs[evt.uuid] = {
+            uuid: evt.uuid,
+            orderId: evt.orderId,
+            appliedAtUTC: new Date().toISOString(),
+            dedupHits: 0
+          };
+          newlyApplied += 1;
+        }
+        evt.syncStatus = 'ACK_CONFIRMADO';
+      });
+
+      const totalServerUUIDs = Object.keys(state.serverProcessedUUIDs).length;
+      state.lastSyncNote = `✓ Lote procesado por servidor: ${newlyApplied} nuevo(s) COMMIT+ACK, ${deduplicated} reenvío(s) idempotente(s) deduplicado(s) (0 movimientos duplicados). Total UUIDs en servidor: ${totalServerUUIDs}.`;
+      if (syncBan) {
+        syncBan.classList.add('show');
+        document.getElementById('syncText').textContent = state.lastSyncNote;
+        setTimeout(() => { syncBan.classList.remove('show'); }, 3500);
+      }
+      saveState();
+      syncUIAll();
+    }
+
+    function updateOfflineBannerText() {
+      const pend = state.outboxEvents.filter(e => e.syncStatus !== 'ACK_CONFIRMADO').length;
+      const el = document.getElementById('offlineCountText');
+      if (el) {
+        el.textContent = `${pend} evento(s) PENDIENTE_ACK guardados en IndexedDB/localStorage (sobreviven a F5)`;
+      }
+    }
+
+    function renderOutboxInspector() {
+      const logEl = document.getElementById('syncInspectorLog');
+      const listEl = document.getElementById('outboxList');
+      if (!logEl || !listEl) return;
+      logEl.textContent = state.lastSyncNote;
+      listEl.innerHTML = state.outboxEvents.map(e => {
+        const isAck = e.syncStatus === 'ACK_CONFIRMADO';
+        const dedup = state.serverProcessedUUIDs[e.uuid]?.dedupHits || 0;
+        return `
+          <div class="outbox-item">
+            <div class="row-between">
+              <span style="font-family:monospace; color:#93C5FD; font-size:10px;">${e.uuid}</span>
+              <span class="pill ${isAck ? 'pill-green' : 'pill-amber'}">${e.syncStatus}</span>
+            </div>
+            <div style="margin-top:3px; color:#F8FAFC; font-weight:600;">${e.resumen}</div>
+            <div style="color:#94A3B8; font-size:10px; margin-top:2px;">
+              Tipo: ${e.tipo} • Hash: ${e.payloadHash} • Envíos: ${e.attempts}${dedup > 0 ? ` • <b style="color:#FDE68A;">Deduplicado ${dedup}x</b>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== ATAJOS DE ESCENARIOS DE REVISIÓN ====================
+    function launchScenario(which) {
+      clearStorage().then(() => {
+        state = initialState();
+        if (which === 'mixto') {
+          state.platform = 'mobile';
+          state.mobScreen = 'p04';
+          state.activeOrderId = 15;
+          state.inspOption = 'danado';
+          state.damagedQty = 1; // 3 aguas ($60) + 1 envase ($90) = $150
+          state.payCashStr = '0';
+          state.paySpeiStr = '90';
+          state.payCreditStr = '60';
+          state.cashTenderedStr = '0';
+          state.speiFolio = '8492';
+          state.creditDays = 7;
+          state.hasSignature = false;
+        } else if (which === 'offline') {
+          state.platform = 'mobile';
+          state.isOnline = false;
+          state.mobScreen = 'p02';
+          state.activeOrderId = 16;
+          state.lastSyncNote = '⚡ Modo SIN SEÑAL listo: inspecciona/cobra #16 (o #15) y recarga (F5) para validar persistencia.';
+        } else if (which === 'bloqueo') {
+          // Dejar ruta sin pendientes de entrega, con #15 cobrado mixto (SPEI pendiente) y -#10 simulado en caja, abierta en P-07
+          const o15 = state.orders.find(o => o.id === 15);
+          o15.estado = 'entregado';
+          o15.envasesRotos = 1;
+          o15.vaciosAptos = 2;
+          o15.montoCents = 15000;
+          o15.uuid = 'evt-0015-demo';
+          o15.pagos = { efectivoCents: 0, efectivoRecibidoCents: 0, speiCents: 9000, speiFolio: '8492', speiStatus: 'PENDIENTE_VALIDACION', creditoCents: 6000, creditoPlazoDias: 7 };
+
+          const o16 = state.orders.find(o => o.id === 16);
+          o16.estado = 'entregado';
+          o16.envasesRotos = 0;
+          o16.vaciosAptos = 2;
+          o16.montoCents = 4000;
+          o16.uuid = 'evt-0016-demo';
+          o16.pagos = { efectivoCents: 4000, efectivoRecibidoCents: 5000, speiCents: 0, speiFolio: '', speiStatus: null, creditoCents: 0, creditoPlazoDias: 0 };
+
+          state.outboxEvents.unshift(
+            { uuid: 'evt-0016-demo', orderId: 16, tipo: 'ENTREGA', resumen: '#16 Familia Martínez • 2 aguas • Efectivo $40.00', payloadHash: 'h-demo16', createdAtUTC: '2026-12-04T15:10:00Z', syncStatus: 'ACK_CONFIRMADO', attempts: 1 },
+            { uuid: 'evt-0015-demo', orderId: 15, tipo: 'ENTREGA', resumen: '#15 El Sabor de Tehuacán • Mixto $60 Créd(7d) + $90 SPEI (8492)', payloadHash: 'h-demo15', createdAtUTC: '2026-12-04T15:05:00Z', syncStatus: 'PENDIENTE_ACK', attempts: 0 }
+          );
+          state.serverProcessedUUIDs['evt-0016-demo'] = { uuid: 'evt-0016-demo', orderId: 16, appliedAtUTC: '2026-12-04T15:10:01Z', dedupHits: 0 };
+          // Simular descuadre de -$10 en caja (de $120.00 esperados a $110.00)
+          state.bodegaFisico = { llenosRecibidos: 36, vaciosAptosRecibidos: 8, efectivoRecibidoStr: '110.00', autoSyncWithRoute: false };
+          state.platform = 'web';
+          state.webTab = 'p07';
+        }
+        saveState();
+        syncUIAll();
+      });
+    }
+
+    // ==================== RENDERIZADO PANTALLAS MÓVILES ====================
+    function renderMobile() {
+      const eyebrow = document.getElementById('mobEyebrow');
+      const title = document.getElementById('mobTitle');
+      const body = document.getElementById('mobBody');
+      if (!body) return;
+
+      if (state.mobScreen === 'p01') {
+        eyebrow.textContent = 'AQUALOGIX MÓVIL • RF-07 / P-01';
+        title.textContent = '1. Hoja de Carga Matutina';
+        body.innerHTML = `
+          <div class="card row-between">
+            <div style="background:var(--soft-blue); color:var(--navy); font-weight:800; padding:10px; border-radius:10px; font-size:14px;">C-01</div>
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:13.5px;">Camioneta 01 (Nissan NP300)</div>
+              <div style="font-size:11.5px; color:var(--muted);">Chofer: Juan Pérez (P-CHO-01)</div>
+              <div style="font-size:11px; color:#0F766E; font-weight:700;">Ruta: Centro + Sta. María Coapan</div>
+            </div>
+          </div>
+          <div class="card card-blue row-between">
+            <div>
+              <div style="font-weight:700; font-size:13px; color:var(--navy);">Garrafones Llenos Sellados</div>
+              <div style="font-size:11px; color:var(--muted);">Carga física autorizada</div>
+            </div>
+            <div class="num-badge">${state.cargaInicial.llenos}</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="card">
+              <div style="font-size:11px; font-weight:700; color:var(--muted);">Envases Nuevos ($90 RN-01)</div>
+              <div style="font-size:16px; font-weight:800; color:var(--amber);">0${state.cargaInicial.nuevos} pzas</div>
+            </div>
+            <div class="card">
+              <div style="font-size:11px; font-weight:700; color:var(--muted);">Fondo de Morralla</div>
+              <div style="font-size:16px; font-weight:800; color:var(--green-aa);">${fmtMXN(state.cargaInicial.morrallaCents)}</div>
+            </div>
+          </div>
+          <div class="card">
+            <label for="pinInput">PIN de Conformidad del Chofer (4 dígitos — RN-05):</label>
+            <input type="password" id="pinInput" inputmode="numeric" maxlength="4" placeholder="Ingrese PIN (4821)" value="${state.pinInput}" oninput="state.pinInput=this.value" onkeydown="if(event.key==='Enter'){ event.preventDefault(); validatePinStart(); }" />
+            ${state.pinError ? `<div class="alert-inline alert-err">${state.pinError}</div>` : ''}
+          </div>
+          <button type="button" class="btn-touch btn-primary" onclick="validatePinStart()">✓ CONFIRMAR CARGA E INICIAR RUTA</button>
+        `;
+      }
+      else if (state.mobScreen === 'p02') {
+        const doneCount = state.orders.filter(o => o.estado === 'entregado').length;
+        eyebrow.textContent = 'PARADAS ZONIFICADAS • CAMIONETA 01 (CU-09)';
+        title.textContent = `2. Hoja de Ruta (${doneCount} de ${state.orders.length} entregas)`;
+
+        const cardsHtml = state.orders.map(o => {
+          if (o.estado === 'entregado') {
+            const p = o.pagos;
+            const speiTag = p && p.speiCents > 0
+              ? `<span class="pill ${p.speiStatus === 'VALIDADA' ? 'pill-green' : 'pill-amber'}">${p.speiStatus === 'VALIDADA' ? 'SPEI Validado' : 'SPEI Pendiente Validar'}</span>`
+              : '';
+            const credTag = p && p.creditoCents > 0
+              ? `<span class="pill pill-blue">Crédito ${p.creditoPlazoDias}d</span>`
+              : '';
+            return `
+              <div class="card card-green">
+                <div class="row-between">
+                  <span style="font-size:10.5px; font-weight:700; color:#166534;">✓ ENTREGADO • ${fmtMXN(o.montoCents)}</span>
+                  <span style="font-size:10px; font-family:monospace; color:var(--muted);">${(o.uuid || '').slice(0, 12)}</span>
+                </div>
+                <div style="font-weight:700; font-size:13.5px; margin-top:3px;">#${o.id} • ${o.cliente}</div>
+                <div style="font-size:11.5px; color:var(--slate);">${o.cant} garrafones • ${describePagos(o)}</div>
+                <div style="margin-top:4px; display:flex; gap:5px; flex-wrap:wrap;">${speiTag}${credTag}</div>
+              </div>
+            `;
+          }
+          if (o.estado === 'ausente') {
+            return `
+              <div class="card card-amber">
+                <div style="font-size:10.5px; font-weight:700; color:#92400E;">⏳ CLIENTE AUSENTE • Reprogramable</div>
+                <div style="font-weight:700; font-size:13.5px; margin-top:3px;">#${o.id} • ${o.cliente}</div>
+                <div style="font-size:11.5px; color:var(--slate);">${o.dir} • ${o.cant} Garrafones 19L</div>
+                <button type="button" class="btn-touch btn-primary" style="margin-top:8px;" ${state.routeClosed ? 'disabled' : ''} onclick="retryAbsent(${o.id})">↺ Reintentar parada</button>
+              </div>
+            `;
+          }
+          if (o.estado === 'cancelado') {
+            return `
+              <div class="card card-red">
+                <div style="font-size:10.5px; font-weight:700; color:#991B1B;">✕ CANCELADO POR RN-01 (Rechazó pago $90 contado)</div>
+                <div style="font-weight:700; font-size:13.5px; margin-top:3px;">#${o.id} • ${o.cliente}</div>
+              </div>
+            `;
+          }
+          const isCurrent = o.id === state.activeOrderId;
+          return `
+            <div class="card ${isCurrent ? 'card-blue' : ''}">
+              <div class="row-between">
+                <span style="font-size:10.5px; font-weight:700; color:${isCurrent ? 'var(--royal)' : 'var(--muted)'};">
+                  ${isCurrent ? '• PARADA ACTUAL #' + o.id : 'SIGUIENTE PARADA #' + o.id}
+                </span>
+                <span class="pill pill-amber">${o.tipo}</span>
+              </div>
+              <div style="font-weight:700; font-size:13.5px; margin-top:3px;">${o.cliente}</div>
+              <div style="font-size:11.5px; color:var(--slate);">${o.dir}</div>
+              <div style="font-size:12px; font-weight:700; color:var(--navy); margin:5px 0;">Pedido: ${o.cant} Garrafones 19L ($${(o.cant * 20).toFixed(2)})</div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-touch btn-primary" style="flex:2;" ${state.routeClosed ? 'disabled' : ''} onclick="openInspection(${o.id})">INSPECCIONAR ENVASE →</button>
+                <button type="button" class="btn-touch btn-outline-danger" style="flex:1;" ${state.routeClosed ? 'disabled' : ''} onclick="markAbsent(${o.id})">AUSENTE</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        body.innerHTML = `
+          ${cardsHtml}
+          <button type="button" class="btn-touch btn-success" style="margin-top:4px;" onclick="goScreen('p05')">
+            📊 IR A PRE-LIQUIDACIÓN (P-05)
+          </button>
+        `;
+      }
+      else if (state.mobScreen === 'p03') {
+        const order = state.orders.find(o => o.id === state.activeOrderId);
+        if (!order) { goScreen('p02'); return; }
+        if (state.damagedQty > order.cant) state.damagedQty = order.cant;
+        const waterCents = order.cant * 2000;
+        const envCents = state.inspOption === 'danado' ? state.damagedQty * 9000 : 0;
+        const totalCents = waterCents + envCents;
+
+        eyebrow.textContent = 'PASO 1 DE 2 • REGLA RN-01 (CU-07 / HU-01)';
+        title.textContent = '3. Inspección Física Envase 19L';
+        body.innerHTML = `
+          <div class="card">
+            <div style="font-weight:700; font-size:13.5px;">#${order.id} • ${order.cliente}</div>
+            <div style="font-size:11.5px; color:var(--muted);">${order.tipo} • Solicita ${order.cant} Garrafones (${fmtMXN(waterCents)})</div>
+          </div>
+          <div id="inspGroupLabel" style="font-size:12px; font-weight:700; color:var(--dark);">Selecciona estado de envases recibidos (SC 1.4.1):</div>
+
+          <div role="radiogroup" aria-labelledby="inspGroupLabel" style="display:flex; flex-direction:column; gap:8px;">
+            <button type="button" role="radio" aria-checked="${state.inspOption === 'apto'}" class="opt-card ${state.inspOption === 'apto' ? 'selected-green' : ''}" onclick="setInspection('apto')">
+              <div class="icon-circle" style="background:var(--green-aa);">✓</div>
+              <div style="flex:1;">
+                <div style="font-weight:700; font-size:13px; color:#166534;">1. Envases Aptos (Canje 1 a 1)</div>
+                <div style="font-size:11px; color:var(--slate);">Plástico rígido, limpio, sin fisuras. Cargo adicional: <b>$0.00</b></div>
+              </div>
+            </button>
+
+            <div class="card ${state.inspOption === 'danado' ? 'card-amber' : ''}" style="padding:0; border-width:2px;">
+              <button type="button" role="radio" aria-checked="${state.inspOption === 'danado'}" class="opt-card" style="border:none; background:transparent;" onclick="setInspection('danado')">
+                <div class="icon-circle" style="background:var(--amber);">!</div>
+                <div style="flex:1;">
+                  <div style="font-weight:700; font-size:13px; color:#92400E;">2. Fisurado / Dañado / Sin Envase</div>
+                  <div style="font-size:11px; color:var(--slate);">Agrega <b>+$90.00 MXN c/u</b> (Contado obligatorio RN-01/D-05).</div>
+                </div>
+              </button>
+              ${state.inspOption === 'danado' ? `
+                <div class="row-between" style="margin:0 10px 10px; background:#FFF; padding:6px 10px; border-radius:8px; border:1px solid #F59E0B;">
+                  <span style="font-size:11.5px; font-weight:700;">Envases sin canje (máx. ${order.cant}):</span>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <button type="button" class="btn-mode" style="padding:4px 12px; min-width:36px;" aria-label="Disminuir envases dañados" onclick="changeDamaged(-1)">-</button>
+                    <strong style="font-size:15px;">${state.damagedQty}</strong>
+                    <button type="button" class="btn-mode" style="padding:4px 12px; min-width:36px;" aria-label="Aumentar envases dañados" onclick="changeDamaged(1)">+</button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <button type="button" role="radio" aria-checked="${state.inspOption === 'rechaza'}" class="opt-card ${state.inspOption === 'rechaza' ? 'selected-red' : ''}" onclick="openCancelModal()">
+              <div class="icon-circle" style="background:var(--red);">✕</div>
+              <div style="flex:1;">
+                <div style="font-weight:700; font-size:13px; color:#991B1B;">3. Cliente Rechaza Pagar los $90 MXN</div>
+                <div style="font-size:11px; color:#991B1B;">Cancela entrega completa (RN-01). Abre confirmación.</div>
+              </div>
+            </button>
+          </div>
+
+          <button type="button" class="btn-touch btn-primary" onclick="enterP04()">
+            CONTINUAR A COBRO: ${fmtMXN(totalCents)} MXN →
+          </button>
+          <button type="button" class="btn-touch btn-secondary" onclick="goScreen('p02')">← Volver a Ruta</button>
+        `;
+      }
+      else if (state.mobScreen === 'p04') {
+        const order = state.orders.find(o => o.id === state.activeOrderId);
+        if (!order) { goScreen('p02'); return; }
+        const v = getP04Validation();
+
+        eyebrow.textContent = 'PASO 2 DE 2 • COBRO MIXTO (CU-08 / RF-09)';
+        title.textContent = '4. Cobro Multimodal y Firma';
+
+        body.innerHTML = `
+          <div class="card card-blue">
+            <div style="font-size:11.5px; color:var(--slate);">
+              #${order.id} • ${order.cliente} (${order.tipo})<br/>
+              Agua (${order.cant} × $20): <b>${fmtMXN(v.waterCents)}</b>
+              ${v.envCents > 0 ? ` + Envase RN-01 (${v.damagedCount} × $90 contado oblig.): <b style="color:#B45309;">${fmtMXN(v.envCents)}</b>` : ''}
+            </div>
+            <div style="font-size:20px; font-weight:800; color:var(--navy); margin-top:4px;">Total a Cobrar: ${fmtMXN(v.totalCents)} MXN</div>
+          </div>
+
+          <div style="font-size:11.5px; font-weight:700; color:var(--slate);">Plantillas rápidas (o edita cualquier monto para Pago Mixto):</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <button type="button" class="btn-mini" onclick="applyPayPreset('cash')">💵 100% Efectivo</button>
+            <button type="button" class="btn-mini" onclick="applyPayPreset('spei')">🏦 100% SPEI</button>
+            <button type="button" class="btn-mini" onclick="applyPayPreset('mix_cash_spei')">🔀 Mixto Efectivo + SPEI</button>
+            <button type="button" class="btn-mini" ${!v.isComercial ? 'disabled' : ''} onclick="applyPayPreset('mix_cred_spei')">📝 Crédito Agua + SPEI Envase</button>
+          </div>
+
+          <!-- Bloque Efectivo -->
+          <div class="card">
+            <div class="row-between">
+              <label for="inpPayCash" style="margin:0;">💵 1. Efectivo aplicado (MXN):</label>
+              <input type="number" id="inpPayCash" step="1" min="0" style="width:120px; min-height:36px;" value="${state.payCashStr}" oninput="updatePayField('payCashStr', this.value)" />
+            </div>
+            ${v.cashCents > 0 ? `
+              <div class="row-between" style="margin-top:6px; padding-top:6px; border-top:1px dashed #CBD5E1;">
+                <label for="inpCashTendered" style="margin:0; font-size:11px;">Recibido del cliente ($):</label>
+                <div style="display:flex; gap:4px; align-items:center;">
+                  <button type="button" class="btn-mini" onclick="state.cashTenderedStr='${(v.cashCents/100).toFixed(0)}'; renderMobile()">Exacto</button>
+                  <input type="number" id="inpCashTendered" step="1" min="0" style="width:92px; min-height:34px;" value="${state.cashTenderedStr}" oninput="updatePayField('cashTenderedStr', this.value)" />
+                </div>
+              </div>
+              <div style="font-size:11.5px; margin-top:4px; color:${v.cashTenderedOk ? 'var(--green-aa)' : 'var(--red)'}; font-weight:700;">
+                ${v.cashTenderedOk ? `Cambio a entregar: ${fmtMXN(v.changeCents)}` : `✕ Faltan ${fmtMXN(v.cashCents - v.cashTenderedCents)} respecto al aplicado`}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Bloque SPEI -->
+          <div class="card">
+            <div class="row-between">
+              <label for="inpPaySpei" style="margin:0;">🏦 2. Transferencia SPEI (MXN):</label>
+              <input type="number" id="inpPaySpei" step="1" min="0" style="width:120px; min-height:36px;" value="${state.paySpeiStr}" oninput="updatePayField('paySpeiStr', this.value)" />
+            </div>
+            ${v.speiCents > 0 ? `
+              <div style="margin-top:6px;">
+                <label for="speiInput">Folio / Clave de rastreo SPEI (4–8 caracteres):</label>
+                <input type="text" id="speiInput" maxlength="8" placeholder="Ej. 8492" value="${state.speiFolio}" oninput="updatePayField('speiFolio', this.value)" />
+                <div id="speiStatusMsg" aria-live="polite">
+                  ${v.speiFolioOk
+                    ? `<div class="alert-inline alert-warn">⏳ Folio <b>${state.speiFolio.trim()}</b> registrado. Quedará como <b>PENDIENTE DE VALIDACIÓN</b> por Administración (bloquea cierre hasta validarse).</div>`
+                    : `<div class="alert-inline alert-err">⚠️ Ingrese entre 4 y 8 caracteres alfanuméricos de referencia SPEI.</div>`}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Bloque Crédito Comercial -->
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <label for="inpPayCredit" style="margin:0;">📝 3. Crédito Comercial RN-03 (MXN):</label>
+                <div style="font-size:10.5px; color:var(--muted);">
+                  ${v.isComercial
+                    ? `Disponible: ${fmtMXN(v.creditAvailCents)} • Tope contado RN-01: máx. agua ${fmtMXN(v.waterCents)}`
+                    : 'No disponible para clientes Habitacionales (RN-03)'}
+                </div>
+              </div>
+              <input type="number" id="inpPayCredit" step="1" min="0" ${!v.isComercial ? 'disabled' : ''} style="width:110px; min-height:36px;" value="${state.payCreditStr}" oninput="updatePayField('payCreditStr', this.value)" />
+            </div>
+            ${v.creditCents > 0 ? `
+              <div class="row-between" style="margin-top:6px;">
+                <label for="selCreditDays" style="margin:0; font-size:11px;">Plazo autorizado (1–7 días naturales):</label>
+                <select id="selCreditDays" style="width:120px; min-height:34px;" onchange="state.creditDays=parseInt(this.value,10); updateP04Live();">
+                  ${[1,2,3,4,5,6,7].map(d => `<option value="${d}" ${state.creditDays===d?'selected':''}>${d} día(s)</option>`).join('')}
+                </select>
+              </div>
+            ` : ''}
+            <div id="creditWarnBox" aria-live="polite">
+              ${v.creditRuleError ? `<div class="alert-inline alert-err">${v.creditRuleError}</div>` : ''}
+            </div>
+          </div>
+
+          <!-- Firma -->
+          <div>
+            <label>Firma de Conformidad del Cliente (Obligatoria • HU-07):</label>
+            <div class="sig-wrap">
+              <canvas id="sigCanvas" width="352" height="84" style="display:block; touch-action:none;"></canvas>
+              <button type="button" class="btn-clear-sig" onclick="clearSignature()">🗑 Limpiar</button>
+            </div>
+            <button type="button" class="btn-touch btn-secondary" style="margin-top:6px; font-size:12px;" onclick="signWithKeyboard()">⌨ Confirmar firma por teclado (alternativa accesible)</button>
+          </div>
+
+          <div id="confirmHint" aria-live="polite" class="alert-inline ${v.canConfirm ? 'alert-ok' : 'alert-err'}" style="margin-top:0;">${v.hint}</div>
+
+          <button type="button" class="btn-touch btn-success" id="btnConfirmDelivery" ${!v.canConfirm ? 'disabled' : ''} onclick="confirmDelivery()">
+            ✓ CONFIRMAR ENTREGA (${state.isOnline && !state.simulateTimeout ? 'ONLINE + ACK' : 'OFFLINE SQLITE'})
+          </button>
+          <button type="button" class="btn-touch btn-secondary" onclick="goScreen('p03')">← Regresar a Inspección</button>
+        `;
+        initSignatureCanvas();
+      }
+      else if (state.mobScreen === 'p05') {
+        const b = computeBalances();
+        eyebrow.textContent = 'REGLA RN-04 • 3 BALANCES HOMOGÉNEOS (RF-11)';
+        title.textContent = '5. Pre-Liquidación en Ruta';
+        body.innerHTML = `
+          <div class="card">
+            <div style="font-weight:700; font-size:13px; color:var(--navy); margin-bottom:6px;">1) Balance Producto (Garrafones 19L):</div>
+            <div class="row-between" style="font-size:12px;"><span>Salida bodega:</span><b>${state.cargaInicial.llenos} pzas</b></div>
+            <div class="row-between" style="font-size:12px;"><span>Entregados en ruta:</span><b>${b.totalDeliveredUnits} pzas</b></div>
+            <div class="row-between" style="font-size:12px;"><span>Llenos por retornar:</span><b>${b.expectedLlenosReturn} pzas</b></div>
+          </div>
+
+          <div class="card">
+            <div style="font-weight:700; font-size:13px; color:var(--navy); margin-bottom:6px;">2) Balance Custodia de Envases (RN-05):</div>
+            <div class="row-between" style="font-size:12px;"><span>Vacíos aptos recuperados:</span><b>${b.expectedVaciosAptos} pzas</b></div>
+            <div class="row-between" style="font-size:12px;"><span>Envases vendidos ($90 RN-01):</span><b>${b.totalEnvSoldUnits} pzas</b></div>
+          </div>
+
+          <div class="card">
+            <div style="font-weight:700; font-size:13px; color:var(--navy); margin-bottom:6px;">3) Balance Dinero (MXN):</div>
+            <div class="row-between" style="font-size:12px;"><span>Efectivo neto esperado:</span><b>${fmtMXN(b.expectedCashCents)}</b></div>
+            <div class="row-between" style="font-size:12px; color:#15803D;"><span>SPEI Validado por Admin:</span><b>${fmtMXN(b.speiValidadoCents)}</b></div>
+            <div class="row-between" style="font-size:12px; color:#B45309;"><span>SPEI Pendiente de Validar:</span><b>${fmtMXN(b.speiPendienteCents)}</b></div>
+            <div class="row-between" style="font-size:12px; color:#1D4ED8;"><span>Crédito Comercial (RN-03):</span><b>${fmtMXN(b.totalCreditCents)}</b></div>
+          </div>
+
+          ${b.unsyncedEvents.length > 0 ? `
+            <div class="alert-inline alert-err">⚠️ Hay <b>${b.unsyncedEvents.length}</b> evento(s) en outbox PENDIENTE_ACK. Debe sincronizar antes de cerrar en planta.</div>
+          ` : ''}
+          ${b.speiPendingOrders.length > 0 ? `
+            <div class="alert-inline alert-warn">⏳ Hay <b>${b.speiPendingOrders.length}</b> transferencia(s) SPEI pendientes de validación en Consola Web (P-07).</div>
+          ` : ''}
+
+          <button type="button" class="btn-touch btn-primary" onclick="sendPreLiquidacionToWeb()">
+            📤 ENVIAR PRE-LIQUIDACIÓN Y ABRIR CONSOLA P-07 →
+          </button>
+          <button type="button" class="btn-touch btn-secondary" onclick="goScreen('p02')">← Volver a Hoja de Ruta</button>
+        `;
+      }
+    }
+
+    function describePagos(o) {
+      if (!o.pagos) return o.pagoResumen || '';
+      const parts = [];
+      if (o.pagos.efectivoCents > 0) parts.push(`Efectivo ${fmtMXN(o.pagos.efectivoCents)}`);
+      if (o.pagos.speiCents > 0) parts.push(`SPEI ${fmtMXN(o.pagos.speiCents)} (${o.pagos.speiFolio})`);
+      if (o.pagos.creditoCents > 0) parts.push(`Crédito ${fmtMXN(o.pagos.creditoCents)}`);
+      return parts.join(' + ');
+    }
+
+    // ==================== ACCIONES MÓVILES ====================
+    function validatePinStart() {
+      if (state.pinInput.trim() === '4821') {
+        state.pinError = '';
+        state.mobScreen = 'p02';
+        saveState();
+        syncUIAll();
+      } else {
+        state.pinError = '✕ PIN incorrecto. Verifica tu clave de custodia (Usa 4821).';
+        saveState();
+        renderMobile();
+      }
+    }
+
+    function goScreen(s) {
+      state.mobScreen = s;
+      saveState();
+      syncUIAll();
+    }
+
+    function openInspection(id) {
+      if (state.routeClosed) return;
+      state.activeOrderId = id;
+      state.inspOption = 'apto';
+      state.damagedQty = 1;
+      saveState();
+      goScreen('p03');
+    }
+
+    function setInspection(opt) {
+      state.inspOption = opt;
+      saveState();
+      renderMobile();
+    }
+
+    function changeDamaged(delta) {
+      const order = state.orders.find(o => o.id === state.activeOrderId);
+      const maxQty = order ? order.cant : 1;
+      state.damagedQty = Math.max(1, Math.min(maxQty, state.damagedQty + delta));
+      saveState();
+      renderMobile();
+    }
+
+    function openCancelModal() {
+      const modal = document.getElementById('cancelModal');
+      modal.classList.add('open');
+      const focusTarget = document.getElementById('btnModalRetry');
+      if (focusTarget) focusTarget.focus();
+    }
+
+    function closeCancelModal(toDanado) {
+      document.getElementById('cancelModal').classList.remove('open');
+      if (toDanado) state.inspOption = 'danado';
+      saveState();
+      renderMobile();
+    }
+
+    function confirmCancelOrder() {
+      document.getElementById('cancelModal').classList.remove('open');
+      const order = state.orders.find(o => o.id === state.activeOrderId);
+      order.estado = 'cancelado';
+      const evt = enqueueOutboxEvent(order.id, 'CANCELACION_RN01', `#${order.id} ${order.cliente} • Cancelado por rechazo $90 RN-01`, { orderId: order.id, reason: 'RN-01' });
+      order.uuid = evt.uuid;
+      const next = state.orders.find(o => o.estado === 'pendiente');
+      if (next) state.activeOrderId = next.id;
+      if (state.isOnline && !state.simulateTimeout) syncOutboxBatch(false);
+      else saveState();
+      goScreen('p02');
+    }
+
+    function markAbsent(id) {
+      if (state.routeClosed) return;
+      const o = state.orders.find(x => x.id === id);
+      o.estado = 'ausente';
+      enqueueOutboxEvent(o.id, 'AUSENCIA', `#${o.id} ${o.cliente} • Cliente ausente (reprogramable)`, { orderId: o.id, estado: 'ausente' });
+      const next = state.orders.find(x => x.estado === 'pendiente');
+      if (next) state.activeOrderId = next.id;
+      if (state.isOnline && !state.simulateTimeout) syncOutboxBatch(false);
+      else { saveState(); syncUIAll(); }
+    }
+
+    function retryAbsent(id) {
+      if (state.routeClosed) return;
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      o.estado = 'pendiente';
+      state.activeOrderId = id;
+      saveState();
+      syncUIAll();
+    }
+
+    function enterP04() {
+      const order = state.orders.find(o => o.id === state.activeOrderId);
+      const waterCents = order.cant * 2000;
+      const envCents = state.inspOption === 'danado' ? state.damagedQty * 9000 : 0;
+      const total = (waterCents + envCents) / 100;
+      state.payCashStr = String(total);
+      state.paySpeiStr = '0';
+      state.payCreditStr = '0';
+      state.cashTenderedStr = String(total);
+      state.speiFolio = '';
+      state.creditDays = 7;
+      state.hasSignature = false;
+      state.signatureDataUrl = '';
+      saveState();
+      goScreen('p04');
+    }
+
+    function applyPayPreset(preset) {
+      const order = state.orders.find(o => o.id === state.activeOrderId);
+      const waterCents = order.cant * 2000;
+      const envCents = state.inspOption === 'danado' ? state.damagedQty * 9000 : 0;
+      const totalCents = waterCents + envCents;
+      const availCents = Math.max(0, (order.creditLimitCents || 0) - (order.creditUsedCents || 0));
+
+      if (preset === 'cash') {
+        state.payCashStr = String(totalCents / 100);
+        state.paySpeiStr = '0';
+        state.payCreditStr = '0';
+        state.cashTenderedStr = String(totalCents / 100);
+      } else if (preset === 'spei') {
+        state.payCashStr = '0';
+        state.paySpeiStr = String(totalCents / 100);
+        state.payCreditStr = '0';
+        state.cashTenderedStr = '0';
+      } else if (preset === 'mix_cash_spei') {
+        const cashPart = envCents > 0 ? envCents : Math.floor(totalCents / 2);
+        const speiPart = totalCents - cashPart;
+        state.payCashStr = String(cashPart / 100);
+        state.paySpeiStr = String(speiPart / 100);
+        state.payCreditStr = '0';
+        state.cashTenderedStr = String(cashPart / 100);
+      } else if (preset === 'mix_cred_spei') {
+        const credPart = Math.min(waterCents, availCents);
+        const speiPart = totalCents - credPart;
+        state.payCashStr = '0';
+        state.paySpeiStr = String(speiPart / 100);
+        state.payCreditStr = String(credPart / 100);
+        state.cashTenderedStr = '0';
+      }
+      saveState();
+      renderMobile();
+    }
+
+    function updatePayField(key, val) {
+      const prevWasSpei = (parseFloat(state.paySpeiStr || '0') || 0) > 0;
+      const prevWasCash = (parseFloat(state.payCashStr || '0') || 0) > 0;
+      const prevWasCred = (parseFloat(state.payCreditStr || '0') || 0) > 0;
+      state[key] = val;
+      saveState();
+      const nowSpei = (parseFloat(state.paySpeiStr || '0') || 0) > 0;
+      const nowCash = (parseFloat(state.payCashStr || '0') || 0) > 0;
+      const nowCred = (parseFloat(state.payCreditStr || '0') || 0) > 0;
+      // Si aparece/desaparece una subsección completa, re-renderizar manteniendo foco; si solo cambia el valor dentro, actualizar en vivo sin perder canvas
+      if (key === 'speiFolio' || (prevWasSpei === nowSpei && prevWasCash === nowCash && prevWasCred === nowCred)) {
+        updateP04Live();
+      } else {
+        renderMobile();
+        const map = { payCashStr: 'inpPayCash', paySpeiStr: 'inpPaySpei', payCreditStr: 'inpPayCredit', cashTenderedStr: 'inpCashTendered' };
+        const el = document.getElementById(map[key]);
+        if (el) el.focus();
+      }
+    }
+
+    function parseCents(str) {
+      const n = parseFloat(String(str || '0').replace(',', '.'));
+      if (isNaN(n) || n < 0) return -1;
+      return Math.round(n * 100);
+    }
+
+    function getP04Validation() {
+      const order = state.orders.find(o => o.id === state.activeOrderId);
+      const waterCents = order.cant * 2000;
+      const damagedCount = state.inspOption === 'danado' ? state.damagedQty : 0;
+      const envCents = damagedCount * 9000;
+      const totalCents = waterCents + envCents;
+      const isComercial = order.tipo.includes('Comercial');
+      const creditAvailCents = isComercial ? Math.max(0, (order.creditLimitCents || 0) - (order.creditUsedCents || 0)) : 0;
+
+      const cashCents = parseCents(state.payCashStr);
+      const speiCents = parseCents(state.paySpeiStr);
+      const creditCents = isComercial ? parseCents(state.payCreditStr) : 0;
+      const cashTenderedCents = parseCents(state.cashTenderedStr);
+
+      const nonNegOk = cashCents >= 0 && speiCents >= 0 && creditCents >= 0;
+      const sumCents = nonNegOk ? (cashCents + speiCents + creditCents) : -1;
+      const sumOk = nonNegOk && sumCents === totalCents;
+      const cashTenderedOk = cashCents === 0 || (cashTenderedCents >= cashCents);
+      const changeCents = cashCents > 0 && cashTenderedOk ? (cashTenderedCents - cashCents) : 0;
+      const speiFolioOk = speiCents === 0 || /^[A-Za-z0-9]{4,8}$/.test(state.speiFolio.trim());
+
+      let creditRuleError = '';
+      if (creditCents > 0 && !isComercial) {
+        creditRuleError = '⛔ Regla RN-03: Solo clientes comerciales autorizados pueden usar crédito.';
+      } else if (creditCents > waterCents) {
+        creditRuleError = `⛔ Regla RN-01 / D-05: Los ${fmtMXN(envCents)} de envase nuevo deben pagarse de CONTADO (Efectivo o SPEI). Crédito máximo para agua: ${fmtMXN(waterCents)}.`;
+      } else if (creditCents > creditAvailCents) {
+        creditRuleError = `⛔ Regla RN-03: Excede el crédito disponible (${fmtMXN(creditAvailCents)}).`;
+      }
+
+      const creditOk = creditCents === 0 || (!creditRuleError && state.creditDays >= 1 && state.creditDays <= 7);
+      const canConfirm = !state.routeClosed && nonNegOk && sumOk && cashTenderedOk && speiFolioOk && creditOk && state.hasSignature;
+
+      let hint = '✓ Liquidación exacta lista para confirmar entrega.';
+      if (state.routeClosed) hint = '🔒 La ruta ya fue cerrada; no admite nuevas entregas.';
+      else if (creditRuleError) hint = creditRuleError;
+      else if (!nonNegOk) hint = '✕ Ingresa montos válidos (>= $0.00).';
+      else if (!sumOk) {
+        const diff = totalCents - sumCents;
+        hint = diff > 0
+          ? `⚠️ Faltan ${fmtMXN(diff)} por asignar entre Efectivo, SPEI y Crédito (Total: ${fmtMXN(totalCents)}).`
+          : `⚠️ La suma excede el total por ${fmtMXN(-diff)}. Ajusta los montos.`;
+      } else if (!cashTenderedOk) hint = '⚠️ El efectivo recibido del cliente no puede ser menor al efectivo aplicado.';
+      else if (!speiFolioOk) hint = '⚠️ Captura folio SPEI (4 a 8 caracteres) para el monto por transferencia.';
+      else if (!state.hasSignature) hint = '⚠️ Falta firma de conformidad del cliente (canvas o botón de teclado).';
+      else if (speiCents > 0) hint = `✓ Listo para confirmar. Nota: SPEI ${fmtMXN(speiCents)} quedará PENDIENTE DE VALIDACIÓN.`;
+
+      return {
+        waterCents, damagedCount, envCents, totalCents, isComercial, creditAvailCents,
+        cashCents, speiCents, creditCents, cashTenderedCents, changeCents,
+        cashTenderedOk, speiFolioOk, creditRuleError, creditOk, sumOk, canConfirm, hint
+      };
+    }
+
+    function updateP04Live() {
+      const v = getP04Validation();
+      const btn = document.getElementById('btnConfirmDelivery');
+      if (btn) btn.disabled = !v.canConfirm;
+      const hintEl = document.getElementById('confirmHint');
+      if (hintEl) {
+        hintEl.className = `alert-inline ${v.canConfirm ? 'alert-ok' : 'alert-err'}`;
+        hintEl.textContent = v.hint;
+      }
+      const credWarn = document.getElementById('creditWarnBox');
+      if (credWarn) {
+        credWarn.innerHTML = v.creditRuleError ? `<div class="alert-inline alert-err">${v.creditRuleError}</div>` : '';
+      }
+      const speiMsg = document.getElementById('speiStatusMsg');
+      if (speiMsg && v.speiCents > 0) {
+        speiMsg.innerHTML = v.speiFolioOk
+          ? `<div class="alert-inline alert-warn">⏳ Folio <b>${state.speiFolio.trim()}</b> registrado. Quedará como <b>PENDIENTE DE VALIDACIÓN</b> por Administración (bloquea cierre hasta validarse).</div>`
+          : `<div class="alert-inline alert-err">⚠️ Ingrese entre 4 y 8 caracteres alfanuméricos de referencia SPEI.</div>`;
+      }
+    }
+
+    function initSignatureCanvas() {
+      const canvas = document.getElementById('sigCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+      let drawing = false;
+
+      if (state.signatureDataUrl) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0);
+        img.src = state.signatureDataUrl;
+      }
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: cx - rect.left, y: cy - rect.top };
+      };
+
+      const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      const move = (e) => {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        if (!state.hasSignature) { state.hasSignature = true; updateP04Live(); }
+      };
+      const end = () => {
+        if (!drawing) return;
+        drawing = false;
+        if (state.hasSignature) { state.signatureDataUrl = canvas.toDataURL(); saveState(); updateP04Live(); }
+      };
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', end);
+    }
+
+    function signWithKeyboard() {
+      const canvas = document.getElementById('sigCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'italic 600 17px Georgia, serif';
+        ctx.fillText('Firma verificada por teclado — OK', 18, 48);
+        state.signatureDataUrl = canvas.toDataURL();
+      }
+      state.hasSignature = true;
+      saveState();
+      updateP04Live();
+    }
+
+    function clearSignature() {
+      const canvas = document.getElementById('sigCanvas');
+      if (canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+      state.hasSignature = false;
+      state.signatureDataUrl = '';
+      saveState();
+      updateP04Live();
+    }
+
+    function confirmDelivery() {
+      const v = getP04Validation();
+      if (!v.canConfirm) return;
+      const order = state.orders.find(o => o.id === state.activeOrderId);
+
+      order.estado = 'entregado';
+      order.envasesRotos = v.damagedCount;
+      order.vaciosAptos = order.cant - v.damagedCount;
+      order.montoCents = v.totalCents;
+      order.pagos = {
+        efectivoCents: v.cashCents,
+        efectivoRecibidoCents: v.cashTenderedCents,
+        speiCents: v.speiCents,
+        speiFolio: v.speiCents > 0 ? state.speiFolio.trim() : '',
+        speiStatus: v.speiCents > 0 ? 'PENDIENTE_VALIDACION' : null,
+        creditoCents: v.creditCents,
+        creditoPlazoDias: v.creditCents > 0 ? state.creditDays : 0
+      };
+      if (v.creditCents > 0) {
+        order.creditUsedCents = (order.creditUsedCents || 0) + v.creditCents;
+      }
+
+      const evt = enqueueOutboxEvent(
+        order.id,
+        'ENTREGA',
+        `#${order.id} ${order.cliente} • ${describePagos(order)}`,
+        { orderId: order.id, montoCents: order.montoCents, pagos: order.pagos }
+      );
+      order.uuid = evt.uuid;
+
+      state.hasSignature = false;
+      state.signatureDataUrl = '';
+
+      const next = state.orders.find(o => o.estado === 'pendiente');
+      if (next) state.activeOrderId = next.id;
+
+      if (state.isOnline && !state.simulateTimeout) {
+        syncOutboxBatch(false);
+      } else {
+        state.lastSyncNote = `⚡ Guardado localmente en IndexedDB/localStorage (${evt.uuid}). Quedó en PENDIENTE_ACK.`;
+        saveState();
+      }
+      goScreen('p02');
+    }
+
+    function sendPreLiquidacionToWeb() {
+      state.preLiquidacionEnviada = true;
+      state.platform = 'web';
+      state.webTab = 'p07';
+      saveState();
+      syncUIAll();
+    }
+
+    // ==================== CONSOLA WEB PLANTA (P-06 y P-07) ====================
+    function switchWebTab(t) {
+      state.webTab = t;
+      saveState();
+      renderWeb();
+    }
+
+    function fillWebDemo(tel) {
+      webTimerStartMs = performance.now();
+      document.getElementById('wTel').value = tel;
+      onWebTelInput();
+    }
+
+    function onWebTelInput() {
+      if (webTimerStartMs === null) webTimerStartMs = performance.now();
+      const tel = document.getElementById('wTel').value.trim();
+      const nomEl = document.getElementById('wNombre');
+      const colEl = document.getElementById('wColonia');
+      if (WEB_DIRECTORY[tel]) {
+        const entry = WEB_DIRECTORY[tel];
+        nomEl.value = entry.nombre;
+        colEl.value = entry.colonia;
+      }
+      checkCustomerWeb();
+    }
+
+    function handleWebTelEnter(event) {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      const tel = document.getElementById('wTel').value.trim();
+      if (WEB_DIRECTORY[tel] && !WEB_DIRECTORY[tel].moroso) {
+        document.getElementById('wCant').focus();
+        document.getElementById('wCant').select();
+      } else {
+        document.getElementById('wNombre').focus();
+      }
+    }
+
+    function checkCustomerWeb() {
+      const tel = document.getElementById('wTel').value.trim();
+      const box = document.getElementById('wStatusBox');
+      const btn = document.getElementById('btnSaveWebOrder');
+      const entry = WEB_DIRECTORY[tel];
+      if (entry && entry.moroso) {
+        box.innerHTML = `
+          <div class="alert-inline alert-err" role="alert">
+            ⛔ <b>Cliente Bloqueado por Morosidad (RN-06):</b> Adeudo vencido &gt; 7 días (3 envases).<br/>
+            <span style="display:inline-block; margin-top:4px; background:#FFF; padding:3px 7px; border-radius:4px; border:1px solid #FCA5A5;">
+              💬 Ayuda (HU-09): "Para convenios de pago, canalizar a Administración ext. 102".
+            </span>
+          </div>
+        `;
+        btn.disabled = true;
+      } else if (/^\d{10}$/.test(tel)) {
+        box.innerHTML = entry
+          ? `<div class="alert-inline alert-ok">✓ Cliente Frecuente Autocompletado (${entry.nombre} • ${entry.tipo}) — Sin bloqueo RN-06.</div>`
+          : `<div class="alert-inline alert-ok">✓ Teléfono válido sin bloqueo RN-06 (Nuevo registro manual).</div>`;
+        validateOrderWeb();
+      } else {
+        box.innerHTML = '';
+        btn.disabled = false;
+      }
+    }
+
+    function validateOrderWeb() {
+      const cant = parseInt(document.getElementById('wCant').value || '0', 10);
+      const col = document.getElementById('wColonia').value;
+      const warn = document.getElementById('wQtyWarn');
+      const btn = document.getElementById('btnSaveWebOrder');
+      const tel = document.getElementById('wTel').value.trim();
+      if (tel === '2381999999') return;
+      const minAllowed = col === 'Centro' ? 1 : 2;
+      if (cant < minAllowed) {
+        warn.innerHTML = `<div class="alert-inline alert-warn">⚠️ Regla RN-02: En ${col} el reparto a domicilio requiere mínimo ${minAllowed} garrafones.</div>`;
+        btn.disabled = true;
+      } else {
+        warn.innerHTML = '';
+        btn.disabled = false;
+      }
+    }
+
+    function saveWebOrder() {
+      if (state.routeClosed) {
+        document.getElementById('wSaveFeedback').innerHTML = `<div class="alert-inline alert-err">🔒 La ruta actual ya está cerrada; inicie una nueva jornada.</div>`;
+        return;
+      }
+      const telEl = document.getElementById('wTel');
+      const nomEl = document.getElementById('wNombre');
+      const colEl = document.getElementById('wColonia');
+      const cantEl = document.getElementById('wCant');
+      const feedback = document.getElementById('wSaveFeedback');
+
+      const tel = telEl.value.trim();
+      const nombre = nomEl.value.trim();
+      const col = colEl.value;
+      const cant = parseInt(cantEl.value || '0', 10);
+      const minAllowed = col === 'Centro' ? 1 : 2;
+
+      if (tel === '2381999999' || cant < minAllowed) return;
+      if (!/^\d{10}$/.test(tel)) {
+        feedback.innerHTML = `<div class="alert-inline alert-err" role="alert">✕ Ingrese teléfono válido de 10 dígitos.</div>`;
+        telEl.focus();
+        return;
+      }
+      if (nombre.length < 3) {
+        feedback.innerHTML = `<div class="alert-inline alert-err" role="alert">✕ Ingrese nombre del cliente (mín. 3 caracteres).</div>`;
+        nomEl.focus();
+        return;
+      }
+
+      const newId = Math.max(...state.orders.map(o => o.id)) + 1;
+      const tipo = WEB_DIRECTORY[tel]?.tipo || 'Habitacional';
+      state.orders.push({
+        id: newId,
+        cliente: nombre,
+        dir: `Col. ${col}`,
+        tipo,
+        creditLimitCents: tipo.includes('Comercial') ? 50000 : 0,
+        creditUsedCents: 0,
+        cant,
+        estado: 'pendiente',
+        pagos: null,
+        montoCents: 0,
+        envasesRotos: 0,
+        vaciosAptos: 0,
+        uuid: null
+      });
+
+      const elapsedSec = webTimerStartMs ? ((performance.now() - webTimerStartMs) / 1000).toFixed(1) : '—';
+      webTimerStartMs = null;
+
+      feedback.innerHTML = `<div class="alert-inline alert-ok">✓ Pedido #${newId} (${nombre}, ${cant} pzas) guardado en <b>${elapsedSec} s</b> y asignado a Ruta C-01.</div>`;
+      telEl.value = '';
+      nomEl.value = '';
+      cantEl.value = '3';
+      document.getElementById('wStatusBox').innerHTML = '';
+      document.getElementById('wQtyWarn').innerHTML = '';
+      saveState();
+      renderWeb();
+      renderMobile();
+      telEl.focus();
+    }
+
+    function renderWeb() {
+      document.getElementById('tabWebP06').classList.toggle('active', state.webTab === 'p06');
+      document.getElementById('tabWebP07').classList.toggle('active', state.webTab === 'p07');
+      document.getElementById('webP06').style.display = state.webTab === 'p06' ? 'grid' : 'none';
+      document.getElementById('webP07').style.display = state.webTab === 'p07' ? 'grid' : 'none';
+      document.getElementById('webHeaderTitle').textContent = state.webTab === 'p06'
+        ? '6. Consola de Recepción Multicanal (RF-04 / P-06)'
+        : '7. Auditoría de 3 Balances Homogéneos y Cierre RN-04 (CU-11 / RF-11 / RF-12)';
+
+      const list = document.getElementById('webOrderList');
+      if (list) {
+        list.innerHTML = state.orders.map(o => `
+          <div class="card ${o.estado === 'entregado' ? 'card-green' : (o.estado === 'cancelado' ? 'card-red' : (o.estado === 'ausente' ? 'card-amber' : ''))}" style="padding:10px;">
+            <div class="row-between">
+              <b>#${o.id} • ${o.cliente}</b>
+              <span class="pill ${o.estado === 'entregado' ? 'pill-green' : (o.estado === 'cancelado' ? 'pill-red' : 'pill-amber')}">${o.estado.toUpperCase()}</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--slate); margin-top:3px;">
+              ${o.dir} • ${o.cant} Garrafones 19L ${o.estado === 'entregado' ? `• ${describePagos(o)}` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      if (state.webTab === 'p07') renderWebP07();
+    }
+
+    function renderWebP07() {
+      const container = document.getElementById('webP07Body');
+      if (!container) return;
+      const b = computeBalances();
+
+      const canClose = b.blockers.length === 0 && !state.routeClosed;
+      const speiRows = b.speiOrders.length === 0
+        ? `<tr><td colspan="5" style="color:var(--muted);">No se registraron pagos SPEI en esta ruta.</td></tr>`
+        : b.speiOrders.map(o => {
+            const p = o.pagos;
+            const isValid = p.speiStatus === 'VALIDADA';
+            return `
+              <tr>
+                <td><b>#${o.id}</b> ${o.cliente}</td>
+                <td><span class="kbd">${p.speiFolio}</span></td>
+                <td><b>${fmtMXN(p.speiCents)}</b></td>
+                <td><span class="pill ${isValid ? 'pill-green' : 'pill-amber'}">${p.speiStatus}</span></td>
+                <td>
+                  ${!state.routeClosed
+                    ? (isValid
+                        ? `<button type="button" class="btn-mini" onclick="setSpeiValidation(${o.id}, 'PENDIENTE_VALIDACION')">Revertir a Pendiente</button>`
+                        : `<button type="button" class="btn-mini" style="background:var(--green-aa); color:#FFF; border-color:var(--green-aa);" onclick="setSpeiValidation(${o.id}, 'VALIDADA')">✓ Validar SPEI en Banco</button>`)
+                    : '<span style="color:var(--muted);">Ruta cerrada</span>'}
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+      const adjRows = state.adjustments.length === 0
+        ? `<tr><td colspan="5" style="color:var(--muted);">Sin discrepancias ni ajustes registrados.</td></tr>`
+        : state.adjustments.map(a => `
+            <tr>
+              <td>${a.alcance.toUpperCase()}</td>
+              <td><span class="pill ${a.tipo === 'EN_INVESTIGACION' ? 'pill-red' : 'pill-blue'}">${a.tipo}</span></td>
+              <td><b>${a.cantidadTexto}</b></td>
+              <td>${a.motivo}</td>
+              <td>${a.actor}</td>
+            </tr>
+          `).join('');
+
+      container.innerHTML = `
+        <!-- 3 Balances Separados (ERS v2.0) -->
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px; flex-wrap:wrap;">
+            <div>
+              <h3 style="margin:0; color:var(--navy); font-size:15.5px;">Conciliación Homogénea en 3 Balances Separados (ERS v2.0 • D-02 • RN-04)</h3>
+              <p style="margin:2px 0 0; font-size:11.5px; color:var(--muted);">Nunca se suman garrafones con pesos: Producto (u), Custodia de Envases (u) y Dinero (MXN) se auditan por separado.</p>
+            </div>
+            <span class="pill ${state.routeClosed ? 'pill-green' : (b.blockers.length === 0 ? 'pill-green' : 'pill-red')}">
+              ${state.routeClosed ? `CERRADA (${state.closeFolio})` : (b.blockers.length === 0 ? 'LISTA PARA CIERRE' : `BLOQUEADA (${b.blockers.length} causa/s)`)}
+            </span>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button type="button" class="btn-mini" ${state.routeClosed ? 'disabled' : ''} onclick="simulateBodegaDiff('cash-10')">Simular Faltante Caja (-$10.00)</button>
+            <button type="button" class="btn-mini" ${state.routeClosed ? 'disabled' : ''} onclick="simulateBodegaDiff('env-1')">Simular Faltante Envase (-1 vacío)</button>
+            <button type="button" class="btn-mini" ${state.routeClosed ? 'disabled' : ''} style="border-color:var(--green-aa); color:var(--green-aa);" onclick="simulateBodegaDiff('match')">✓ Cuadrar Conteo Físico al Esperado</button>
+          </div>
+
+          <table class="zebra">
+            <thead>
+              <tr>
+                <th>Balance Homogéneo (ERS v2.0)</th>
+                <th>Esperado Sistema</th>
+                <th>Conteo Físico Bodega (Editable)</th>
+                <th>Ajustes RF-12</th>
+                <th>Diferencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>1. Producto (Garrafones 19L — u)</b><br/><span style="font-size:10.5px; color:var(--muted);">Carga (${state.cargaInicial.llenos}) = Entregados (${b.totalDeliveredUnits}) + Llenos devueltos</span></td>
+                <td><b>${b.expectedLlenosReturn} llenos</b> devueltos</td>
+                <td><input type="number" id="inpBodLlenos" min="0" ${state.routeClosed ? 'disabled' : ''} style="width:95px; min-height:34px;" value="${b.llenosFisicos}" oninput="updateBodegaCount('llenosRecibidos', this.value)" /></td>
+                <td>${b.adjProd >= 0 ? '+' : ''}${b.adjProd} u</td>
+                <td style="font-weight:800; color:${b.diffProducto === 0 ? 'var(--green-aa)' : 'var(--red)'};">${b.diffProducto === 0 ? '0 u ✓' : (b.diffProducto > 0 ? '+' : '') + b.diffProducto + ' u ✕'}</td>
+              </tr>
+              <tr>
+                <td><b>2. Custodia Envases (u — RN-05)</b><br/><span style="font-size:10.5px; color:var(--muted);">Cargados (${state.cargaInicial.llenos}) = Vacíos aptos + Vendidos RN-01 (${b.totalEnvSoldUnits}) + Llenos dev.</span></td>
+                <td><b>${b.expectedVaciosAptos} vacíos aptos</b> + ${b.totalEnvSoldUnits} vendidos</td>
+                <td><input type="number" id="inpBodVacios" min="0" ${state.routeClosed ? 'disabled' : ''} style="width:95px; min-height:34px;" value="${b.vaciosFisicos}" oninput="updateBodegaCount('vaciosAptosRecibidos', this.value)" /></td>
+                <td>${b.adjEnv >= 0 ? '+' : ''}${b.adjEnv} u</td>
+                <td style="font-weight:800; color:${b.diffEnvases === 0 ? 'var(--green-aa)' : 'var(--red)'};">${b.diffEnvases === 0 ? '0 u ✓' : (b.diffEnvases > 0 ? '+' : '') + b.diffEnvases + ' u ✕'}</td>
+              </tr>
+              <tr>
+                <td><b>3. Dinero en Caja (MXN — Ventas ${fmtMXN(b.totalSalesCents)})</b><br/><span style="font-size:10.5px; color:var(--muted);">Efectivo neto + SPEI Validado (${fmtMXN(b.speiValidadoCents)}) + SPEI Pendiente (${fmtMXN(b.speiPendienteCents)}) + Crédito (${fmtMXN(b.totalCreditCents)})</span></td>
+                <td><b>${fmtMXN(b.expectedCashCents)}</b> en efectivo</td>
+                <td><input type="number" id="inpBodCash" step="1" min="0" ${state.routeClosed ? 'disabled' : ''} style="width:110px; min-height:34px;" value="${state.bodegaFisico.efectivoRecibidoStr}" oninput="updateBodegaCount('efectivoRecibidoStr', this.value)" /></td>
+                <td>${fmtMXN(b.adjDineroCents)}</td>
+                <td style="font-weight:800; color:${b.diffDineroCents === 0 ? 'var(--green-aa)' : 'var(--red)'};">${b.diffDineroCents === 0 ? '$0.00 ✓' : fmtMXN(b.diffDineroCents) + ' ✕'}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bandeja de Validación SPEI + Módulo Discrepancias RF-12 -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+          <div class="card">
+            <h4 style="margin:0 0 8px; color:var(--navy);">🏦 Bandeja de Validación SPEI (RF-09 / RF-11)</h4>
+            <table class="zebra">
+              <thead><tr><th>Parada</th><th>Folio</th><th>Monto</th><th>Estado</th><th>Acción Admin</th></tr></thead>
+              <tbody>${speiRows}</tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h4 style="margin:0 0 8px; color:var(--navy);">⚖️ Resolución de Discrepancias (RF-12 / CU-12)</h4>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
+              <div>
+                <label for="adjAlcance">Balance afectado:</label>
+                <select id="adjAlcance" ${state.routeClosed ? 'disabled' : ''}>
+                  <option value="dinero">Dinero Caja (MXN)</option>
+                  <option value="envases">Envases Custodia (u)</option>
+                  <option value="producto">Producto Llenos (u)</option>
+                </select>
+              </div>
+              <div>
+                <label for="adjTipo">Clasificación Administrativa:</label>
+                <select id="adjTipo" ${state.routeClosed ? 'disabled' : ''}>
+                  <option value="MERMA_AUTORIZADA">Merma Autorizada (compensa)</option>
+                  <option value="ERROR_CAPTURA">Error de Captura (compensa)</option>
+                  <option value="EN_INVESTIGACION">Faltante en Investigación (bloquea)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:110px 1fr; gap:6px; margin-bottom:6px;">
+              <div>
+                <label for="adjVal">Monto / Uds (+):</label>
+                <input type="number" id="adjVal" value="10" ${state.routeClosed ? 'disabled' : ''} />
+              </div>
+              <div>
+                <label for="adjMotivo">Motivo obligatorio (Auditoría RNF-05):</label>
+                <input type="text" id="adjMotivo" placeholder="Ej. Ajuste autorizado por merma/folio" ${state.routeClosed ? 'disabled' : ''} />
+              </div>
+            </div>
+            <button type="button" class="btn-mini" style="width:100%; background:var(--navy); color:#FFF;" ${state.routeClosed ? 'disabled' : ''} onclick="registerAdjustment()">Registrar Movimiento Auditado (RF-12)</button>
+            <table class="zebra" style="margin-top:8px;">
+              <thead><tr><th>Alcance</th><th>Tipo</th><th>Valor</th><th>Motivo</th><th>Actor</th></tr></thead>
+              <tbody>${adjRows}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bloqueadores activos, conformidades y cierre -->
+        <div class="card ${canClose ? 'card-green' : (state.routeClosed ? 'card-green' : 'card-red')}">
+          <h4 style="margin:0 0 6px;">🔒 Verificación de Candados de Cierre (RF-10 + RF-11 + RF-12 + RN-04)</h4>
+          ${state.routeClosed
+            ? `<div class="alert-inline alert-ok">✓ <b>RUTA CERRADA OFICIALMENTE</b> • Folio: <b>${state.closeFolio}</b> • Hora: ${state.closeTimestamp} • El registro quedó inmutable (RNF-05).</div>`
+            : (b.blockers.length > 0
+                ? `<ul style="margin:4px 0 8px 18px; font-size:12px; color:#991B1B; line-height:1.45;">${b.blockers.map(x => `<li>${x}</li>`).join('')}</ul>`
+                : `<div class="alert-inline alert-ok">✓ Los 3 balances están en cero, 0 eventos pendientes de ACK, 0 SPEI sin validar y doble conformidad lista.</div>`)}
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:10px 0;">
+            <div class="card" style="background:#FFF;">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:0;">
+                <input type="checkbox" id="chkChofer" ${state.chkChofer ? 'checked' : ''} ${state.routeClosed ? 'disabled' : ''} style="width:auto; min-height:auto;" onchange="state.chkChofer=this.checked; saveState(); renderWebP07();" />
+                Conformidad Chofer Repartidor (P-CHO-01)
+              </label>
+            </div>
+            <div class="card" style="background:#FFF;">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:0;">
+                <input type="checkbox" id="chkAdmin" ${state.chkAdmin ? 'checked' : ''} ${state.routeClosed ? 'disabled' : ''} style="width:auto; min-height:auto;" onchange="state.chkAdmin=this.checked; saveState(); renderWebP07();" />
+                Conformidad Administrador / Bodega (P-ADM-01)
+              </label>
+            </div>
+          </div>
+
+          <button type="button" class="btn-touch btn-success" id="btnCloseTurn" ${!canClose ? 'disabled' : ''} onclick="approveCorteWeb()">
+            ${state.routeClosed ? `✓ LIQUIDACIÓN CERRADA (${state.closeFolio})` : '✓ APROBAR LIQUIDACIÓN Y CERRAR RUTA (RN-04)'}
+          </button>
+        </div>
+      `;
+    }
+
+    function setSpeiValidation(orderId, newStatus) {
+      if (state.routeClosed) return;
+      const o = state.orders.find(x => x.id === orderId);
+      if (o && o.pagos) {
+        o.pagos.speiStatus = newStatus;
+        state.auditLog.push({ ts: new Date().toISOString(), actor: 'P-ADM-01', accion: 'SPEI_' + newStatus, detalle: `Parada #${o.id} folio ${o.pagos.speiFolio} -> ${newStatus}` });
+        saveState();
+        renderWebP07();
+        renderMobile();
+      }
+    }
+
+    function updateBodegaCount(field, val) {
+      if (state.routeClosed) return;
+      state.bodegaFisico.autoSyncWithRoute = false;
+      state.bodegaFisico[field] = val;
+      saveState();
+      renderWebP07();
+    }
+
+    function simulateBodegaDiff(mode) {
+      if (state.routeClosed) return;
+      const b = computeBalances();
+      if (mode === 'match') {
+        state.bodegaFisico.autoSyncWithRoute = true;
+        state.bodegaFisico.llenosRecibidos = b.expectedLlenosReturn;
+        state.bodegaFisico.vaciosAptosRecibidos = b.expectedVaciosAptos;
+        state.bodegaFisico.efectivoRecibidoStr = (b.expectedCashCents / 100).toFixed(2);
+      } else if (mode === 'cash-10') {
+        state.bodegaFisico.autoSyncWithRoute = false;
+        state.bodegaFisico.llenosRecibidos = b.expectedLlenosReturn;
+        state.bodegaFisico.vaciosAptosRecibidos = b.expectedVaciosAptos;
+        state.bodegaFisico.efectivoRecibidoStr = (Math.max(0, b.expectedCashCents - 1000) / 100).toFixed(2);
+      } else if (mode === 'env-1') {
+        state.bodegaFisico.autoSyncWithRoute = false;
+        state.bodegaFisico.llenosRecibidos = b.expectedLlenosReturn;
+        state.bodegaFisico.vaciosAptosRecibidos = Math.max(0, b.expectedVaciosAptos - 1);
+        state.bodegaFisico.efectivoRecibidoStr = (b.expectedCashCents / 100).toFixed(2);
+      }
+      saveState();
+      renderWebP07();
+    }
+
+    function registerAdjustment() {
+      if (state.routeClosed) return;
+      const alcance = document.getElementById('adjAlcance').value;
+      const tipo = document.getElementById('adjTipo').value;
+      const val = parseFloat(document.getElementById('adjVal').value || '0');
+      const motivo = document.getElementById('adjMotivo').value.trim();
+      if (!motivo || isNaN(val) || val === 0) {
+        alert('Ingrese un valor distinto de 0 y un motivo de auditoría (RF-12).');
+        return;
+      }
+      state.adjustments.push({
+        id: 'ADJ-' + (state.adjustments.length + 1),
+        alcance,
+        tipo,
+        cantidadTexto: alcance === 'dinero' ? fmtMXN(Math.round(val * 100)) : `${val} u`,
+        deltaUnidades: alcance === 'dinero' ? 0 : Math.round(val),
+        deltaCents: alcance === 'dinero' ? Math.round(val * 100) : 0,
+        motivo,
+        actor: 'P-ADM-01',
+        ts: new Date().toISOString()
+      });
+      saveState();
+      renderWebP07();
+    }
+
+    function approveCorteWeb() {
+      const b = computeBalances();
+      if (state.routeClosed || b.blockers.length > 0) return;
+      state.routeClosed = true;
+      state.closeFolio = 'CORTE-2026-C01-' + String(Math.floor(1000 + Math.random() * 9000));
+      state.closeTimestamp = new Date().toISOString();
+      state.auditLog.push({ ts: state.closeTimestamp, actor: 'P-ADM-01 + P-CHO-01', accion: 'CIERRE_RUTA', detalle: `Folio ${state.closeFolio} con Balance Cero en Producto, Envases y Dinero.` });
+      saveState();
+      syncUIAll();
+    }
+
+    // Atajos Alt+G y Escape
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('cancelModal');
+        if (modal && modal.classList.contains('open')) closeCancelModal(false);
+      }
+      if (state.platform === 'web' && state.webTab === 'p06') {
+        if (e.altKey && (e.key === 'g' || e.key === 'G')) {
+          e.preventDefault();
+          saveWebOrder();
+        }
+      }
+    });
+
+    // Inicializar desde persistencia real
+    loadPersistedState();
+  </script>
+</body>
+</html>
